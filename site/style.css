@@ -74,3 +74,5 @@ h1,h2,.sign b{font-family:Anybody,Impact,sans-serif;font-weight:900;letter-spaci
 @media(min-width:760px){#sheet{max-height:84dvh}}
 @media(min-width:760px){#stage #act{inset:auto;left:40vw;top:50%;border-radius:26px;box-shadow:0 30px 90px #08121c99}[data-mode=wrap] #stage #act{left:36vw}}
 .cast img{object-position:50% 20%}@media(max-width:759px){.cast button{aspect-ratio:1/1.02}}
+.aiok{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4;background:#fff;border-radius:12px;padding:13px 14px}.aiok input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.fu{display:grid;gap:10px}.fu:empty{display:none}.fu b{font-family:Anybody;font-stretch:78%;font-weight:850;font-size:23px;line-height:1.02}.fu .wait{color:#5b6168}.fu .got{font-weight:600}
