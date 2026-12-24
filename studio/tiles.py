@@ -1,6 +1,6 @@
 # Cuts the campus renders into map tiles. usage: tiles.py dev | final
 import cv2,numpy as np,json,os,sys,shutil,glob
-mode=sys.argv[1]; OUT='/home/claude/w/a/m'; UP='/mnt/user-data/uploads/Downloads/UnilagWrap/work/out/'; UW,UH=180,116
+mode=sys.argv[1]; OUT='/home/claude/w/a/m'; UP='/home/claude/uw/rn/'; UW,UH=180,116
 def joined(n,ext): # quadrants 0 1 / 2 3
     q=[cv2.imread(f'{UP}{n}{i}.{ext}',cv2.IMREAD_UNCHANGED) for i in range(4)]; return np.vstack([np.hstack(q[:2]),np.hstack(q[2:])])
 if mode=='dev': PP=22; day=cv2.imread(UP+'t1.jpg'); W,H=day.shape[1],day.shape[0]; night=cv2.resize(cv2.imread(UP+'night_test.jpg'),(W,H),interpolation=cv2.INTER_CUBIC); mk=cv2.resize(cv2.imread('mk.png',-1)[...,3],(W,H),interpolation=cv2.INTER_CUBIC)

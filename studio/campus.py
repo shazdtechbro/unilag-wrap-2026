@@ -6,7 +6,9 @@ from kit import *
 from geo import *
 random.seed(11); X0,X1,Y0,Y1=-118,122,-92,92
 C.update({k:hexc(v) for k,v in dict(conc='#c9bda6',conc2='#a99d88',concd='#7d7364',cream='#efe0bd',gold='#e0a63a',maroon='#6b1f1c',rustb='#a8472a',ochre='#d8a24a',roof1='#a4502f',roof2='#7c7f86',roof3='#b9b2a4',roof4='#3f6f63',roof5='#8c3b2c',wall1='#efe3cb',wall2='#e6cfa3',wall3='#d9d5ca',wall4='#e9c9a0',wall5='#cfd8cf',win='#3d5160',green1='#3f7f3a',green2='#5f9e44',green3='#2f6636',bark='#6e5138',tarmac='#55565c',pitch='#4f9b45',track='#b5553a',pool='#46c3dd',steelw='#e8ecee',glass='#5f8796').items()})
-C.update({k:hexc(v) for k,v in dict(gateg='#dcb868',gatem='#8a4334',maroonb='#7e3a32',creamh='#efe6cd',creamw='#eee7d8',orangeb='#d0602c',artsg='#7cc3a4',artsd='#62a78a',shed='#5c635f',shedd='#4a4f4c',winr='#2b3038',tan='#d9bd84',tan2='#cbab70',teal='#4f9a94',signr='#b5282a').items()})
+C.update({k:hexc(v) for k,v in dict(crestb='#2f7fb5',gateg='#dcb868',gatem='#8a4334',maroonb='#7e3a32',creamh='#efe6cd',creamw='#eee7d8',orangeb='#d0602c',artsg='#7cc3a4',artsd='#62a78a',shed='#5c635f',shedd='#4a4f4c',winr='#2b3038',tan='#d9bd84',tan2='#cbab70',teal='#4f9a94',signr='#b5282a').items()})
+def sign_text(t,x,y,z,size,col):
+    M_=K.B.M; K.B.M=M_@Matrix.Translation((x,y,z))@Matrix.Rotation(PI,4,'Z'); text(t,0,0,0,size,col); K.B.M=M_
 def area(p): return .5*sum(p[i-1][0]*p[i][1]-p[i][0]*p[i-1][1] for i in range(len(p)))   # + when anticlockwise
 def inside(pt,p):
     c=False;j=len(p)-1
@@ -215,7 +217,7 @@ def senate():
     t1=tower(-.75,.55,2.15,2.0,13); t2=tower(.72,-.45,2.15,2.0,10); box(-.35,.8,t1+.2,1.15,1.2,.62,'cream',.02); box(-.35,.8,t1+.62,1.17,.5,.07,'win',0)
     beam((-.6,.9,t1+.8),(-.6,.9,t1+2.0),.018,'red'); beam((.3,.5,t1+.3),(.3,.5,t1+1.0),.012,'white'); beam((1.2,-.3,t2+.2),(1.2,-.3,t2+1.3),.015,'white')
     cyl(-1.0,-1.55,0,.95,1.35,'creamw',seg=28); [box(-1.0+.96*math.cos(q),-1.55+.96*math.sin(q),.25,.05,.22,.8,'rustb',0,rot=(0,0,q)) for q in [i*PI/7 for i in range(14)]]; box(-1.0,-1.55,1.32,2.5,2.2,.26,'cream',.02); [box(-1.0+x*1.15,-1.55+y*1.0,0,.14,.14,1.34,'cream',.01) for x in(-1,1) for y in(-1,1)]
-    text('SENATE HOUSE',-1.0,-2.67,1.39,.17,'rustb')
+    sign_text('SENATE HOUSE',-1.0,-2.67,1.39,.17,'rustb')
     K.B.M=M0; return base[0],base[1],t1
 def mosque():
     x,y=-45.8,13.7; cyl(x,y,.7,.85,.25,'tan',seg=24); ball(x,y,.92,.80,'artsg',(1,1,.62),3); M0=K.B.M; K.B.M=Matrix.Translation((-46.9,11.6,0))@Matrix.Rotation(.55,4,'Z')
@@ -228,7 +230,7 @@ def tents():
     for x,y,r,q in((59.2,-5.6,1.5,.35),(63.3,-4.2,1.45,.35)):
         P=[(x+r*math.cos(q+k*PI/2),y+r*math.sin(q+k*PI/2)) for k in range(4)]; poly([(a,b,.55) for a,b in P]+[(x,y,1.75)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],'white'); [beam((a,b,0),(a,b,.55),.03,'steelw') for a,b in P]
 def jaja_sign():
-    x,y,a=42.8,-13.6,.5; M0=K.B.M; K.B.M=Matrix.Translation((x,y,0))@Matrix.Rotation(a,4,'Z'); [beam((s*.13,0,0),(s*.13,0,.36),.010,'dark') for s in(-1,1)]; box(0,0,.30,.50,.03,.30,'signr',.005); text('KING JAJA HALL',0,-.018,.36,.045,'white'); K.B.M=M0
+    x,y,a=42.8,-13.6,.5; M0=K.B.M; K.B.M=Matrix.Translation((x,y,0))@Matrix.Rotation(a,4,'Z'); [beam((s*.13,0,0),(s*.13,0,.36),.010,'dark') for s in(-1,1)]; box(0,0,.30,.50,.03,.30,'signr',.005); sign_text('KING JAJA HALL',0,-.018,.36,.045,'white'); K.B.M=M0
 def gate(x,y,ang):
     M0=K.B.M; K.B.M=Matrix.Translation((x,y,0))@Matrix.Rotation(ang,4,'Z')
     def prism(pts,y0,y1,col): n=len(pts); poly([(a,y0,b) for a,b in pts]+[(a,y1,b) for a,b in pts],[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],col)
@@ -248,10 +250,16 @@ def gate(x,y,ang):
         for k in range(9): x_=s*(.72+.14*k); beam((x_,0,0),(x_,0,.16),.004,'steelw',4)
         beam((s*.72,0,.16),(s*1.84,0,.16),.004,'steelw',4)
     for f in(-1,1):
-        cyl(0,f*.03,.73,.135,.03,'white',seg=32,rot=(PI/2,0,0)); cyl(0,f*.045,.73,.095,.03,'sky',seg=32,rot=(PI/2,0,0)); cyl(0,f*.052,.73,.05,.03,'green2',seg=24,rot=(PI/2,0,0))
+        cyl(0,f*.030,.73,.135,.03,'white',seg=48,rot=(PI/2,0,0),smooth=False); y=f*.068
+        def flat_(P,col,k): poly([(px_,y+f*.001*k,.73+pz_) for px_,pz_ in P],[tuple(range(len(P)))],col)
+        cr=lambda r,a0,a1,n=26:[(r*math.cos(a0+(a1-a0)*i/n),r*math.sin(a0+(a1-a0)*i/n)) for i in range(n+1)]
+        flat_(cr(.106,0,2*PI),'green1',1); flat_(cr(.098,0,PI),'sky',2); flat_(cr(.098,PI,2*PI),'crestb',2); flat_(cr(.034,0,PI),'gold',3)
+        for q in range(5): a_=PI*(q+.5)/5; flat_([(.040*math.cos(a_-.10),.040*math.sin(a_-.10)),(.074*math.cos(a_),.074*math.sin(a_)),(.040*math.cos(a_+.10),.040*math.sin(a_+.10))],'gold',3)
+        flat_([(0,-.004),(.066,.010),(.066,-.030),(0,-.044),(-.066,-.030),(-.066,.010)],'white',4); flat_([(-.0015,-.004),(.0015,-.004),(.0015,-.044),(-.0015,-.044)],'dark',5)
+        for q in(-.060,-.074,-.087): flat_([(-.05-q*.2,q),(.05+q*.2,q),(.05+q*.2,q+.005),(-.05-q*.2,q+.005)],'white',4)
         box(0,f*.115,.505,.64,.02,.062,'white',.002)
-    text('UNIVERSITY of LAGOS',0,-.128,.522,.050,'dark')
-    M2=K.B.M; K.B.M=M2@Matrix.Rotation(PI,4,'Z'); text('UNIVERSITY of LAGOS',0,-.128,.522,.050,'dark'); K.B.M=M2
+    sign_text('UNIVERSITY of LAGOS',0,-.128,.522,.050,'dark')
+    M2=K.B.M; K.B.M=M2@Matrix.Rotation(PI,4,'Z'); sign_text('UNIVERSITY of LAGOS',0,-.128,.522,.050,'dark'); K.B.M=M2
     K.B.M=M0
 def bridge():
     pts=sorted({(round(a,1),round(b,1)) for w in ways(lambda t:t.get('name')=='Third Mainland Bridge') for a,b in [xy(p) for p in w['geometry']]},key=lambda q:q[1]); return pts
