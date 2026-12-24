@@ -28,13 +28,13 @@ export class World {
   draw(g, W, H, c, o = {}) { this.busy = false; const n = this.need(c, W, H), nt = o.night || 0; g.fillStyle = nt > .5 ? '#0b1722' : '#7d9c58'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
     if (nt < 1) this.layer(g, 'day', c, W, H, n, 1, true); if (nt > 0) this.layer(g, 'night', c, W, H, n, nt, true);
     const px = (x, y, z = 0) => { const p = flat(x, y, z); return [(p[0] - c.x) * c.z + W / 2, (p[1] - c.y) * c.z + H / 2]; }, vis = (p, m = 60) => p[0] > -m && p[0] < W + m && p[1] > -m && p[1] < H + m;
-    if (c.z > 9) { const all = [];
+    let hero; if (c.z > 9) { const all = [];
       if (c.z > 26) for (const p of this.walk) { const q = p.l.at(p.s), x = q[0] - Math.sin(q[2]) * p.off * p.side, y = q[1] + Math.cos(q[2]) * p.off * p.side, s = px(x, y); if (vis(s, 20)) all.push([s[1], () => this.person(g, s, c.z, p, nt)]); }
       for (const k of this.cars) { const q = k.l.smooth(k.s), a = q[2] + (k.dir < 0 ? Math.PI : 0), x = q[0] + Math.sin(a) * .25, y = q[1] - Math.cos(a) * .25, s = px(x, y); if (vis(s)) all.push([s[1], () => this.vehicle(g, px, x, y, a, 'car' + k.c, c.z, nt)]); }
       for (const b of this.bus) { if (o.bus != null && Math.abs(b.s - o.bus) < 1.6 && b.dir > 0) continue; const q = this.route.smooth(b.s), a = q[2] + (b.dir < 0 ? Math.PI : 0), x = q[0] + Math.sin(a) * .27, y = q[1] - Math.cos(a) * .27, s = px(x, y); if (vis(s)) all.push([s[1], () => this.vehicle(g, px, x, y, a, 'bus', c.z, nt)]); }
-      if (o.bus != null) { const q = this.route.smooth(o.bus), a = q[2] + (o.back ? Math.PI : 0), x = q[0] + Math.sin(a) * .27, y = q[1] - Math.cos(a) * .27, s = px(x, y); all.push([s[1], () => this.vehicle(g, px, x, y, a, 'bus', c.z * 1, nt, o.big || 1)]); }
+      if (o.bus != null) { const q = this.route.smooth(o.bus), a = q[2] + (o.back ? Math.PI : 0), x = q[0] + Math.sin(a) * .27, y = q[1] - Math.cos(a) * .27, s = px(x, y); hero = () => this.vehicle(g, px, x, y, a, o.kind || 'bus', c.z * 1, nt, o.big || 1); }
       all.sort((a, b) => a[0] - b[0]); for (const a of all) a[1](); }
-    if (nt < 1) this.layer(g, 'over', c, W, H, n, 1); if (nt > 0) this.layer(g, 'overn', c, W, H, n, nt);
+    if (nt < 1) this.layer(g, 'over', c, W, H, n, 1); if (nt > 0) this.layer(g, 'overn', c, W, H, n, nt); hero?.();
     if (o.gold) { g.globalCompositeOperation = 'soft-light'; g.globalAlpha = o.gold * .5; g.fillStyle = '#ff8a45'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.gold * .42; g.fillStyle = '#f3b48a'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
     this.sky(g, W, H, c, nt); }
   person(g, s, z, p, nt) { const h = .21 * z, w = h * .30, b = Math.abs(Math.sin(this.clock * 7 + p.ph)) * h * .05, k = Math.sin(this.clock * 7 + p.ph) * w * .42, x = s[0], y = s[1] - b; g.fillStyle = `rgba(8,14,20,${.34 * (1 - nt * .5)})`; g.beginPath(); g.ellipse(s[0] + h * .22, s[1] + h * .02, h * .34, h * .09, 0, 0, TAU); g.fill();
