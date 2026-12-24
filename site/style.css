@@ -102,3 +102,4 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;m
 @media(max-height:620px) and (max-width:759px){.say b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .thru{display:contents}
+.chips [hidden]{display:none}.chips .more{background:none;border:0;color:var(--red);font-weight:700;padding:0 10px;min-height:46px;text-decoration:underline;text-underline-offset:4px}
