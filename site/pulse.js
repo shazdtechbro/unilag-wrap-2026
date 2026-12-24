@@ -1,7 +1,7 @@
 // Anonymous counting for the owner's page: how far a visit goes, and the options tapped when the student leaves the box ticked.
 // Never names, typed stories or pictures. Private answers (loss, heartbreak, faith) are left out here, before anything is sent.
-import { INTO, COURSES } from './bank.js?v=77bcb720';
-import { ASK, LEVELS, WHERE } from './words.js?v=77bcb720';
+import { INTO, COURSES } from './bank.js?v=e4ea46fa';
+import { ASK, LEVELS, WHERE } from './words.js?v=e4ea46fa';
 const rid = () => { const a = crypto.getRandomValues(new Uint8Array(12)); return [...a].map(x => x.toString(16).padStart(2, '0')).join(''); };
 let who, back = false; try { who = localStorage['unilag-who']; back = !!who; if (!who) localStorage['unilag-who'] = who = rid(); } catch { who = rid(); }
 const p = { id: rid(), who, back, secs: 0, stage: 0, depth: 0, land: 'sky', qn: 0, qmax: 0, shared: [], places: 0, ref: (() => { try { const h = document.referrer && new URL(document.referrer).host; return h && h !== location.host ? h.replace(/^(www|m|l|lm)\./, '') : ''; } catch { return ''; } })() };
