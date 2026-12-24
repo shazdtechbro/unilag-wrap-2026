@@ -1,4 +1,4 @@
-import { INTO } from './bank.js?v=d1b6aa9d';
+import { INTO } from './bank.js?v=db06ab4b';
 // Talks to the story writer. If it can't be reached, the site's own rules write the film instead.
 const post = async (b, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch('api/story', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), signal: c.signal }); if (!r.ok) throw Error('writer ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
 let down = 0, asked = 0; const done = new Map();
