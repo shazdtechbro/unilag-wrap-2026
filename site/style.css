@@ -56,7 +56,7 @@ h1,h2,.sign b,.fu b,.num b{font-family:var(--display);font-weight:800;font-stret
 #devd{border:0;border-radius:var(--R);padding:28px 24px 20px;width:min(100vw - 40px,360px);margin:auto;color:var(--navy);background:var(--white);box-shadow:var(--lift)}#devd[open]{display:grid;gap:14px;justify-items:center;text-align:center;animation:pop .35s var(--e)}#devd::backdrop{background:#003049b3}#devd>img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 4px var(--white),0 0 0 6px var(--navy);margin:4px 0}#devd .go,#devd .row{width:100%}#devd .quiet{background:var(--soft)}.site{font:800 26px var(--display);font-stretch:90%;color:inherit;text-decoration:none}.shut{min-height:44px;font-weight:600;color:var(--muted)}
 
 /* music button */
-#mus{position:fixed;z-index:7;left:var(--pad);top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:#ffffffe6;color:var(--navy);display:grid;place-items:center}#mus .no,#mus[aria-pressed=false] .on{display:none}#mus[aria-pressed=false] .no{display:block}[data-mode=wrap] #mus{left:auto;right:var(--pad)}[data-mode=wrap] #wrap header{padding-right:calc(var(--pad) + 56px)}[data-mode=roam] #mus{top:50%;transform:translateY(-50%)}[data-mode=done] #mus{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:34px;height:34px;box-shadow:0 6px 18px #00304940;z-index:9}[data-mode=show] #mus{display:none}
+#mus{position:fixed;z-index:7;left:var(--pad);top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:#ffffffe6;color:var(--navy);display:grid;place-items:center}#mus .no,#mus[aria-pressed=false] .on{display:none}#mus[aria-pressed=false] .no{display:block}[data-mode=wrap] #mus{left:auto;right:var(--pad)}[data-mode=wrap] #wrap header{padding-right:calc(var(--pad) + 56px)}[data-mode=roam] #mus{left:auto;right:var(--pad)}[data-mode=done] #mus{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:34px;height:34px;box-shadow:0 6px 18px #00304940;z-index:9}[data-mode=show] #mus{display:none}
 
 [data-mode=done]:after{content:"";position:fixed;z-index:8;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}[data-mode=done] #devc,[data-mode=done] #mus{box-shadow:none;background:var(--soft)}
 
@@ -103,3 +103,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;m
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .thru{display:contents}
 .chips [hidden]{display:none}.chips .more{background:none;border:0;color:var(--red);font-weight:700;padding:0 10px;min-height:46px;text-decoration:underline;text-underline-offset:4px}
+
+/* walking around on a phone: words stay clear of the sound button, buttons sit in two full rows */
+#spot{padding-top:calc(20px + env(safe-area-inset-top));padding-right:calc(var(--pad) + 60px)}#spot .sign{width:auto;max-width:520px;overflow-wrap:anywhere}#spot .sign b{font-size:clamp(28px,8vw,40px)}#spot .sign p{font-size:clamp(17px,4.6vw,20px);line-height:1.35;overflow-wrap:break-word}
+@media(max-width:759px){.dock .sun{max-width:none}.dock .quiet{flex:0 0 auto;min-height:52px}.dock .go{flex:1;min-height:52px}.zoom{top:46%}.zoom button{width:46px;height:46px}}
