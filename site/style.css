@@ -29,6 +29,8 @@ h1,h2,.sign b,.fu b,.num b{font-family:var(--display);font-weight:800;font-stret
 #stage{position:fixed;inset:0;height:100lvh;z-index:0;overflow:hidden;background:var(--sky)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}#act{z-index:1}#dim{position:absolute;inset:0;z-index:2;background:var(--navy);opacity:0;pointer-events:none}
 
+/* what shows before anything has loaded: the same sky and the same words in the same place */
+#stage{background:linear-gradient(#195a99,#3f7fb9)}#first{position:absolute;--w:min(90vw,110vh);width:var(--w);left:calc(50% - var(--w)/2);top:calc(33vh - var(--w)*.178)}#track{height:2600vh}@media(min-width:760px){#first{--w:min(90vw,145vh);top:calc(40vh - var(--w)*.178)}}
 /* landing */
 #land{position:relative;z-index:1}body:not([data-mode=land]) #land,body:not([data-mode=land]) #foot{display:none}
 #hero,#hero2,#cue,#signs,#last{position:fixed;z-index:2}
