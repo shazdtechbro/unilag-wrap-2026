@@ -16,8 +16,8 @@
 <link rel="icon" href="a/icon.png">
 <link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="a/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/map.json?v=a9c10f20" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=a9c10f20" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=a9c10f20"><link rel="modulepreload" href="map.js?v=a9c10f20"><link rel="modulepreload" href="stage.js?v=a9c10f20"><link rel="modulepreload" href="words.js?v=a9c10f20"><link rel="modulepreload" href="mind.js?v=a9c10f20"><link rel="modulepreload" href="know.js?v=a9c10f20">
-<link rel="stylesheet" href="style.css?v=a9c10f20">
+<link rel="preload" href="a/map.json?v=ef1d4ea1" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=ef1d4ea1" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=ef1d4ea1"><link rel="modulepreload" href="map.js?v=ef1d4ea1"><link rel="modulepreload" href="stage.js?v=ef1d4ea1"><link rel="modulepreload" href="words.js?v=ef1d4ea1"><link rel="modulepreload" href="mind.js?v=ef1d4ea1"><link rel="modulepreload" href="know.js?v=ef1d4ea1">
+<link rel="stylesheet" href="style.css?v=ef1d4ea1">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
 <body data-mode="land">
@@ -50,14 +50,12 @@
 </section>
 
 <section id="done" class="off" aria-label="Share your wrap">
-  <div class="cols"><figure><img id="pic" alt="Your UNILAG Wrapped card"></figure>
-  <div class="act"><h2 id="dv"></h2><p id="dd"></p>
-    <button class="go" id="share">Share my video</button>
-    <p id="how">Choose WhatsApp, then My status. Your caption is already copied, so just paste it there.</p>
-    <div class="row"><button class="quiet" id="replay">Watch it again</button><button class="quiet" id="shortb">Make a short one for Status</button><button class="quiet" id="savev">Save video</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="flip">Use my photo on the card</button><button class="quiet" id="link">Copy link</button></div><div id="nums"></div>
-    <label class="cap">Your caption<textarea id="cap" rows="4"></textarea></label>
-    <button class="quiet" id="redo">Change my answers</button>
-  </div></div>
+  <div class="stagebox"><img id="pic" alt="Your UNILAG Wrapped card"><video id="vid" class="off" playsinline loop muted></video><span id="hear">Tap for sound</span></div>
+  <div class="cols"><div class="act"><h2 id="dv"></h2><p id="dd"></p><p id="how"></p>
+    <div class="row"><button class="quiet" id="shortb">Make a short one for Status</button><button class="quiet" id="replay">Watch it again</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="flip">Use my photo on the card</button><button class="quiet" id="link">Copy link</button><button class="quiet" id="redo">Change my answers</button></div>
+    <label class="cap">Your caption<textarea id="cap" rows="4"></textarea></label></div>
+    <div id="nums"></div></div>
+  <div class="take"><b id="tt"></b><button class="go" id="savev">Save video</button><button class="quiet" id="share">Share</button><button id="down" type="button" aria-label="See your numbers">Your numbers</button></div>
 </section>
 <button id="mus" type="button" aria-pressed="true" aria-label="Turn the music off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <button id="devc" type="button" aria-haspopup="dialog"><img src="a/dev.webp" alt="" width="44" height="44"><span>Greet the dev</span></button>
@@ -69,6 +67,6 @@
 </footer>
 <div id="toast" role="status"></div>
 <noscript>UNILAG Wrapped needs JavaScript to show the campus.</noscript>
-<script type="module" src="app.js?v=a9c10f20"></script>
+<script type="module" src="app.js?v=ef1d4ea1"></script>
 </body>
 </html>
