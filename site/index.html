@@ -8,7 +8,9 @@
 <meta property="og:title" content="UNILAG Wrapped 2026">
 <meta property="og:description" content="Your year at Akoka, brought to life. What does your 2026 look like?">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/a/og.jpg">
+<meta property="og:url" content="https://unilagwrapped.vercel.app/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://unilagwrapped.vercel.app/a/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4b97cb">
 <link rel="icon" href="a/icon.png">
@@ -16,12 +18,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-mode="land">
-<div id="stage" aria-hidden="true"><canvas id="sky"></canvas><canvas id="map"></canvas><div id="dim"></div></div>
+<div id="stage" aria-hidden="true"><canvas id="sky"></canvas><canvas id="map"></canvas><canvas id="act"></canvas><div id="dim"></div></div>
 
 <main id="land">
   <h1 id="hero"><span>UNILAG</span><span>WRAPPED</span></h1>
-  <p id="hero2">Your 2026 at Akoka, brought to life.</p>
-  <p id="cue">Scroll to come down</p>
+  <p id="hero2">How was your 2026 at UNILAG?</p>
+  <p id="cue">Scroll to enter school</p>
   <div id="signs"></div>
   <section id="last" class="off">
     <h2>What does your 2026 look like?</h2>
@@ -49,14 +51,14 @@
   <div class="cols"><figure><img id="pic" alt="Your UNILAG Wrapped card"></figure>
   <div class="act"><h2 id="dv"></h2><p id="dd"></p>
     <button class="go" id="share">Share my video</button>
-    <p id="how">Pick WhatsApp, then My status. Your caption is already copied, so just paste it.</p>
-    <div class="row"><button class="quiet" id="replay">Watch it</button><button class="quiet" id="savev">Save video</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="link">Copy link</button></div>
+    <p id="how">Choose WhatsApp, then My status. I have copied your caption for you, so just paste it there.</p>
+    <div class="row"><button class="quiet" id="replay">Watch it again</button><button class="quiet" id="shortb">Make a short one for Status</button><button class="quiet" id="savev">Save video</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="flip">Use my photo on the card</button><button class="quiet" id="link">Copy link</button></div><div id="nums"></div>
     <label class="cap">Your caption<textarea id="cap" rows="4"></textarea></label>
-    <a class="dev" id="dev" target="_blank" rel="noopener">Greet the dev<small>Shazily built this. Send him a message on WhatsApp.</small></a>
+    <a class="dev" id="dev" target="_blank" rel="noopener">Greet the dev<small>Shazily built this. If you enjoyed it, send him a message on WhatsApp.</small></a>
     <button class="quiet" id="redo">Change my answers</button>
   </div></div>
 </section>
-<footer id="foot"><p>Unofficial. Made by a student, not by the University of Lagos.</p><p>Your photos and stories stay on your phone. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p><a class="devl" target="_blank" rel="noopener">Greet the dev</a></p></footer>
+<footer id="foot"><p>A student made this for students. It is not an official University of Lagos website.</p><p>Your pictures and stories stay on your phone, nobody else can see them. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p><a class="devl" target="_blank" rel="noopener">Greet the dev</a></p></footer>
 <div id="toast" role="status"></div>
 <noscript>UNILAG Wrapped needs JavaScript to show the campus.</noscript>
 <script type="module" src="app.js"></script>
