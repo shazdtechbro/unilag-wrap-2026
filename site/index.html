@@ -16,8 +16,8 @@
 <link rel="icon" href="a/icon.png">
 <link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="a/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/map.json?v=7206746f" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=7206746f" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=7206746f"><link rel="modulepreload" href="map.js?v=7206746f"><link rel="modulepreload" href="stage.js?v=7206746f"><link rel="modulepreload" href="words.js?v=7206746f"><link rel="modulepreload" href="mind.js?v=7206746f"><link rel="modulepreload" href="know.js?v=7206746f">
-<link rel="stylesheet" href="style.css?v=7206746f">
+<link rel="preload" href="a/map.json?v=ec9b8c12" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=ec9b8c12" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=ec9b8c12"><link rel="modulepreload" href="map.js?v=ec9b8c12"><link rel="modulepreload" href="stage.js?v=ec9b8c12"><link rel="modulepreload" href="words.js?v=ec9b8c12"><link rel="modulepreload" href="mind.js?v=ec9b8c12"><link rel="modulepreload" href="know.js?v=ec9b8c12">
+<link rel="stylesheet" href="style.css?v=ec9b8c12">
 <script>try{history.scrollRestoration='manual';history.replaceState(null,'')}catch(e){}scrollTo(0,0)</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
@@ -43,7 +43,9 @@
 
 <section id="show" class="off" aria-label="Your wrap">
   <canvas id="film" width="1080" height="1920"></canvas>
-  <button id="again" class="off">Play again</button><button id="skip" class="quiet">Skip to my result</button>
+  <div id="rdy"><h2 id="rt"></h2><p>Turn up your sound and go through it slowly.</p><div><button class="go" id="play" type="button">Play it</button><div class="two"><button id="save0" type="button" disabled>Save it</button><button id="share0" type="button" disabled>Share it</button></div><p id="rp" role="status">Making your video…</p></div></div>
+  <div id="bars" aria-hidden="true"></div><button id="skip" class="quiet" type="button">Skip</button>
+  <div id="ctl"><button id="bk2" type="button" aria-label="Go back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx2" type="button"><span>Next</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section id="done" class="off" aria-label="Your Wrapped">
@@ -51,7 +53,9 @@
   <div class="reel"><img id="pic" alt="Your UNILAG Wrapped poster"><video id="vid" class="off" playsinline loop muted></video><span id="hear">Tap for sound</span><button id="shutv" type="button">Close</button></div>
   <div class="take"><button class="go" id="share" type="button"><span>Share to WhatsApp Status</span></button><p id="how"></p><div class="two"><button id="savev" type="button">Download video</button><button id="full" type="button">Full view</button></div></div>
   <div class="about"><p id="dd"></p><p id="dg"></p></div>
+  <h3>What we noticed about you</h3><div id="find"></div>
   <h3 id="numh">Your year in numbers</h3><div id="nums"></div><p id="fine"></p>
+  <h3>In 2027, you will most likely…</h3><ol id="nxt"></ol>
   <h3>What you earned</h3><div id="badges"></div>
   <label class="cap"><span>Your caption</span><textarea id="cap" rows="5"></textarea></label>
   <div class="more2"><button id="savep" type="button">Download my poster</button><button id="link" type="button">Copy the link</button><button id="redo" type="button">Change my answers</button><button id="see" type="button">Explore UNILAG</button></div>
@@ -66,6 +70,6 @@
   <button class="shut" type="button">Close</button></dialog>
 <div id="toast" role="status"></div>
 <noscript>UNILAG Wrapped needs JavaScript to show the campus.</noscript>
-<script type="module" src="app.js?v=7206746f"></script>
+<script type="module" src="app.js?v=ec9b8c12"></script>
 </body>
 </html>
