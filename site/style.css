@@ -36,8 +36,7 @@ h1,h2,.sign b,.fu b,.num b{font-family:var(--display);font-weight:800;font-stret
 #hero,#hero2,#cue,#signs,#last{position:fixed;z-index:2}
 #hero{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lens{z-index:3}
 #hero2{left:var(--pad);right:var(--pad);top:calc(33svh + 26vw);text-align:center;color:var(--white);font-size:24px;font-weight:600;line-height:1.3;pointer-events:none}
-#cue{left:0;right:0;bottom:calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--white);font-weight:600;pointer-events:none}
-#cue:after{content:"";display:block;width:2px;height:32px;margin:12px auto 0;background:var(--white);transform-origin:top;animation:cue 1.9s var(--e) infinite}@keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(12px);opacity:0}}
+#cue{left:50%;transform:translateX(-50%);bottom:calc(9svh + env(safe-area-inset-bottom));min-width:220px;min-height:62px;padding:0 34px;border-radius:var(--r);background:var(--red);color:var(--white);font-weight:700;font-size:20px;box-shadow:0 12px 34px #00304966}
 #signs{inset:0;pointer-events:none}
 .sign{color:var(--white);width:min(100vw - 40px,460px);text-shadow:0 1px 14px rgba(0,30,48,.5)}
 .sign b{display:block;font-size:clamp(26px,7.2vw,36px)}.sign p{margin-top:8px;font-size:17px}

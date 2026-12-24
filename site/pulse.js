@@ -1,7 +1,7 @@
 // Anonymous counting for the owner's page: how far a visit goes, and the options tapped when the student leaves the box ticked.
 // Never names, typed stories or pictures. Private answers (loss, heartbreak, faith) are left out here, before anything is sent.
-import { INTO, COURSES } from './bank.js?v=0973f923';
-import { ASK, LEVELS, WHERE } from './words.js?v=0973f923';
+import { INTO, COURSES } from './bank.js?v=a5b9ed1e';
+import { ASK, LEVELS, WHERE } from './words.js?v=a5b9ed1e';
 const rid = () => { const a = crypto.getRandomValues(new Uint8Array(12)); return [...a].map(x => x.toString(16).padStart(2, '0')).join(''); };
 let who, back = false; try { who = localStorage['unilag-who']; back = !!who; if (!who) localStorage['unilag-who'] = who = rid(); } catch { who = rid(); }
 const p = { id: rid(), who, back, secs: 0, stage: 0, depth: 0, land: 'sky', qn: 0, qmax: 0, shared: [], places: 0, ref: (() => { try { const h = document.referrer && new URL(document.referrer).host; return h && h !== location.host ? h.replace(/^(www|m|l|lm)\./, '') : ''; } catch { return ''; } })() };
@@ -9,6 +9,9 @@ const on = /vercel\.app$/.test(location.host) || location.hash === '#count', PRI
 const secs = () => { if (on_) { p.secs += (performance.now() - T0) / 1000; T0 = performance.now(); } return Math.round(p.secs); };
 const send = beacon => { if (!on || !dirty) return; dirty = 0; last = performance.now(); clearTimeout(tm); tm = 0; const body = JSON.stringify({ ...p, secs: secs(), d: p.stage >= 2 ? get() : null }); if (beacon && navigator.sendBeacon) navigator.sendBeacon('api/pulse', new Blob([body], { type: 'application/json' })); else fetch('api/pulse', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => { }); };
 const later = ms => { dirty = 1; if (!tm) tm = setTimeout(() => { tm = 0; send(); }, ms ?? Math.max(1500, 12000 - (performance.now() - last))); };
+// short technical notes when something goes wrong on a phone (no answers in them)
+let told = 0; export const report = (what, info) => { if (!on || told++ > 12) return; fetch('api/pulse', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ log: what, info: JSON.stringify(info || {}).slice(0, 400) }), keepalive: true }).catch(() => { }); };
+addEventListener('error', e => report('error', { m: e.message, at: (e.filename || '').split('/').pop() + ':' + e.lineno })); addEventListener('unhandledrejection', e => report('promise', { m: String(e.reason?.message || e.reason).slice(0, 200) }));
 export const answers = f => { get = f; };
 export const land = (sc, pct) => { if (pct > p.depth) p.depth = pct; if (sc !== p.land && p.stage < 1) { p.land = sc; later(); } };
 export const stage = n => { if (n > p.stage) { p.stage = n; later(400); } };
