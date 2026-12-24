@@ -1,7 +1,7 @@
 # Students on the real campus. Campus units are 10 m, so people are placed at a tenth of their size.
 import sys; ARGV=sys.argv[:]; sys.argv=['x']
 UWD=globals().get('UWD','/home/claude/uw/'); PPD=globals().get('PPD','/home/claude/pp/'); exec(compile(open(UWD+'real_night.py').read(),'real_night.py','exec'))
-exec(open(PPD+'people.py').read()); exec(open(PPD+'cast_names.py').read()); RT_=json.load(open(UWD+'route.json'))['route']
+PS=.1; exec(open(PPD+'people.py').read()); exec(open(PPD+'cast_names.py').read()); RT_=json.load(open(UWD+'route.json'))['route']
 def pbr(n,c,r=.5,m=0,e=0,ec=None):
     M=bpy.data.materials.get(n)
     if M: return M
@@ -59,11 +59,9 @@ def sport():
 def lagoon(lone=False):
     mode('gold'); sun(196,30); sc.view_settings.exposure=.75; y=12.2; x=71.
     while shore(x,y)>.75: x+=.05
-    cam_((x-1.02,y-.36,.135),(x+3,y+.30,.20),24,(x-.30,y+.03,.09),dist=.36,h=.112,up=.10); clear(x,y,2.2); clear(x+2,y,2.4); bench(x-.30,y+.03,PI/2+PI); A_=[('hero','sit_chair_idle_relaxed_01',10,(x-.32,y-.02,0),200,0),('F05','sit_chair_gestic_shrug_01',4,(x-.31,y+.055,0),168,0),('M17','gestic_laugh_loud',20,(x-.30,y+.17,0),200,0),('F03b','gestic_laugh_low',30,(x-.20,y-.17,0),165,0)]; return A_
+    cam_((x-1.02,y-.36,.135),(x+3,y+.30,.20),24,(x-.30,y+.03,.09),dist=.36,h=.112,up=.10); clear(x,y,2.2); clear(x+2,y,2.4); bench(x-.30,y+.03,PI/2+PI); PV=pbr('pave','#b9b2a2',.85); RL=pbr('rail','#e9e6de',.5); [bx(x-1.55+i*.165,y-2.2+j*.165,-.012,.162,.162,.0135,PV,0,.0008) for i in range(9) for j in range(28)]; bx(x-.075,y,-.06,.05,4.4,.075,pbr('wall_','#d9d2c0',.8),0,.001); [bx(x-.075,y-2.1+j*.28,.014,.012,.012,.085,RL,0,.001) for j in range(16)]; [bx(x-.075,y,zz,.008,4.3,.008,RL,0,.001) for zz in(.050,.092)]; A_=[('hero','sit_chair_idle_relaxed_01',10,(x-.32,y-.02,0),200,0),('F05','sit_chair_gestic_shrug_01',4,(x-.31,y+.055,0),168,0),('M17','gestic_laugh_loud',20,(x-.30,y+.17,0),200,0),('F03b','gestic_laugh_low',30,(x-.20,y-.17,0),165,0)]; return A_
 def love():
-    q,a=along(77,.70); mode('night'); [setattr(v.outputs[0],'default_value',.55) for v in NG]; sc.view_settings.exposure=.75; r=math.radians(a); u=Vector((math.cos(r),math.sin(r))); n=Vector((-u.y,u.x)); o=Vector((q.x,q.y)); c=o+u*1.05-n*.02; cam_((c.x,c.y,.148),(*(o-u*.8),.15),27,(*(o+u*.12),.14),dist=.36); 
-    for k,e in((.55,3.2),(-.7,4.5)): l=bpy.data.lights.new('sc','POINT'); l.energy=e; l.color=(1,.72,.42); l.shadow_soft_size=.02; ob=bpy.data.objects.new('sc',l); ob.location=(*(o+u*k+n*.42),.36); sc.collection.objects.link(ob); TMP.append(ob)
-    m='F05' if HERO[0]=='M' else 'M08'; return [('hero','walk_stroll_01',0,(*(o-u*.05+n*.032),0),a,0),(m,'walk_stroll_01',3,(*(o-u*.05-n*.035),0),a,0)]
+    q,a=along(54,-.74); c,_=along(54,-.60,1.02); mode('gold'); sun(a+205-360,20); sc.view_settings.exposure=.55; cam_((c.x,c.y,.150),(q.x-.6,q.y+.10,.13),26,(q.x+.34,q.y,.14),up=.15,side=-.02,dist=.36); r=math.radians(a); n=Vector((-math.sin(r),math.cos(r))); o=Vector((q.x+.14,q.y-.02)); m='P'; return [('hero','walk_stroll_01',0,(*(o+n*.034),0),a,0),(m,'walk_stroll_01',3,(*(o-n*.034),0),a,0)]
 def senate_win():
     mode('day'); sun(236,42); cam_((50.55,11.9,.105),(49.2,16.4,1.42),20,(50.15,12.62,.15),dist=.40,h=.10,up=.24); clear(50,13,1.3); return [('hero','cheer_01',30,(50.15,12.62,0),-66,0),('F05','claphands_01',20,(50.29,12.78,0),-100,0),('M17','cheer_04',12,(49.99,12.80,0),-50,0),('F11','claphands_01',44,(49.86,12.66,0),-40,0)]
 def senate_hero():
@@ -75,7 +73,7 @@ def party():
     return [('hero','dancing_cool',30,(o.x,o.y-.32,0),-88,0),('F05','dancing_affective' ,20,(o.x+.17,o.y-.12,0),-110,0),('M17','dancing_neutral',50,(o.x-.18,o.y-.10,0),-70,0),('F03b','dancing_neutral',10,(o.x+.05,o.y+.10,0),-95,0),('M08','claphands_01',10,(o.x-.36,o.y+.08,0),-60,0),('F11','cheer_03',10,(o.x+.36,o.y+.09,0),-120,0)]
 def portal():
     mode('day'); sun(235,40); cam_((36.2,18.35,.150),(37.9,20.9,.36),25,(36.62,19.0,.14),dist=.30); clear(36.8,19.4,1.0); return [('hero','cell_phone_textmessage',40,(36.62,19.0,0),-115,0),('M08','walk_neutral',5,(37.2,20.1,0),200,0),('F11','walk_neutral',15,(36.3,20.0,0),20,0)]
-OUT=dict(gate_in=gate_in,late=late,trek=trek,shuttle_q=shuttle_q,sport=sport,lagoon=lagoon,love=love,senate_win=senate_win,senate_hero=senate_hero,party=party,portal=portal)
+OUT=dict(gate_in=gate_in,late=late,trek=trek,shuttle_q=shuttle_q,sport=sport,lagoon=lagoon,love=love,senate_win=senate_win,senate_hero=senate_hero,portal=portal)
 def clear_people():
     for o in [o for o in bpy.data.objects if o.name.startswith(('Bip01','m0','f0','sf0','sm0')) or 'hipoly' in o.name]: bpy.data.objects.remove(o,do_unlink=True)
 if __name__=='__main__' and len(ARGV)>1:

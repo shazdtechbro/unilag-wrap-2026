@@ -1,3 +1,11 @@
+import contextlib
+def fbx_ctx():
+    W=bpy.context.window_manager.windows if bpy.context.window_manager else []
+    if not len(W): return contextlib.nullcontext()
+    w=W[0]; A=[a for a in w.screen.areas if a.type=='VIEW_3D'] or list(w.screen.areas); a=A[0]; r=[x for x in a.regions if x.type=='WINDOW'][0]
+    return bpy.context.temp_override(window=w,area=a,region=r)
+def fbx_in(**k):
+    with fbx_ctx(): return bpy.ops.wm.fbx_import(**k)
 import bpy,numpy as np,math,os
 from mathutils import Matrix,Vector,Quaternion
 PP=globals().get('PPD','/home/claude/pp/'); MV={}
@@ -6,7 +14,7 @@ def mv(n):
     return MV[n]
 class Person:
     def __init__(s,kind,scale=1.0):
-        b=set(bpy.data.objects); bpy.ops.wm.fbx_import(filepath=PP+f'av/{kind}/{kind}.fbx'); new=[o for o in bpy.data.objects if o not in b]; s.kind=kind; s.g='f' if 'Female' in kind else 'm'; s.arm=[o for o in new if o.type=='ARMATURE'][0]; s.mesh=[o for o in new if o.type=='MESH']; s.sc=scale
+        b=set(bpy.data.objects); fbx_in(filepath=PP+f'av/{kind}/{kind}.fbx'); new=[o for o in bpy.data.objects if o not in b]; s.kind=kind; s.g='f' if 'Female' in kind else 'm'; s.arm=[o for o in new if o.type=='ARMATURE'][0]; s.mesh=[o for o in new if o.type=='MESH']; s.sc=scale
         for o in new:
             if o.type=='EMPTY': bpy.data.objects.remove(o)
         for m in s.mesh:
@@ -23,7 +31,7 @@ class Person:
         g=PP+f'tx/{s.kind}__{k}_normal.jpg'
         if os.path.exists(g): n=N.new('ShaderNodeTexImage'); n.image=bpy.data.images.load(g,check_existing=True); n.image.colorspace_settings.name='Non-Color'; m=N.new('ShaderNodeNormalMap'); m.inputs[0].default_value=.8; L.new(n.outputs[0],m.inputs[1]); L.new(m.outputs[0],P.inputs['Normal'])
         P.inputs['Roughness'].default_value={'body':.72,'head':.50,'opacity':.55}[k]; P.inputs['Specular IOR Level'].default_value=.35
-        if k=='head': P.inputs['Subsurface Weight'].default_value=.10; P.inputs['Subsurface Radius'].default_value=(.012,.005,.003)
+        if k=='head': P.inputs['Subsurface Weight'].default_value=.10; P.inputs['Subsurface Radius'].default_value=(1.,.35,.2); P.inputs['Subsurface Scale'].default_value=.009*globals().get('PS',1.); P.inputs['Roughness'].default_value=.44
         return M
     def pose(s,name,f,at=(0,0,0),face=0.,travel=None,loop=True,mir=False,lift=0.,scale=None):
         "name without gender. f in 30 fps frames (float ok). face: heading in degrees (0 = +x). travel: keep the walk's own forward motion"

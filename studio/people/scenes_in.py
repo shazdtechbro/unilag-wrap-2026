@@ -41,17 +41,40 @@ def eat(spot='moria'):
     fresh(); T,S,bg,fg,food=SPOT[spot]; F=mat('fl',tex='concrete_floor_worn_001',sc_=.4,r=.7); box(0,-3,-.05,12,10,.05,F,bev=0); W=mat('w',tex='painted_plaster_wall',sc_=.4,mul='#ecd9a0',r=.85); D=mat('d',tex='painted_plaster_wall',sc_=.4,mul=bg,r=.5); box(0,.06,0,7,.12,1.05,D,bev=0); box(-2.5,.06,1.05,2,.12,1.75,W,bev=0); box(2.5,.06,1.05,2,.12,1.75,W,bev=0); box(0,.06,2.25,3.0,.12,.55,W,bev=0); box(0,-.16,1.02,3.1,.5,.05,mat('ct',tex='wood_table_001',sc_=.7,r=.5))
     box(0,1.5,0,3.4,.05,3,mat('in',tex='painted_plaster_wall',sc_=.4,mul='#cdb98a',r=.9),bev=0); bulb((0,.8,2.1),40,(1,.78,.5)); [asset('brass_pot_01',x,-.10,1.07,x,1.15) for x in(-1.1,-.6)]; asset('pot_enamel_01',1.0,-.12,1.07,.4,1.3); asset('plastic_crate_01',-2.4,-.45,0,.2); asset('plastic_crate_01',-2.4,-.45,.265,.25); asset('plastic_bottle_gallon',2.2,-.4,0) if os.path.exists(KA+'models/plastic_bottle_gallon/plastic_bottle_gallon.blend') else 0
     box(0,-.10,2.42,3.7,.07,.72,mat('sg'+spot,bg,.45)); text(T,0,-.145,2.72,.40 if len(T)<12 else .29,mat('sf'+spot,fg,.5)); text(S,0,-.145,2.52,.13,mat('sf2'+spot,'#ffffff',.5)); C=mat('zinc',tex='corrugated_iron_02',sc_=.6,r=.5); o=box(0,-2.0,3.42,7.4,4.0,.03,C,bev=0); o.rotation_euler=(-.05,0,0); [rod((sx*2.9,-3.7,0),(sx*2.9,-3.7,3.3),.04,mat('post','#7b8b8f',.5)) for sx in(-1,1)]
-    tc=mat('oil'+spot,tex='denim_fabric',sc_=1.2,mul='#c93b2c' if spot!='korede' else '#2c6fb0',r=.3)
+    tc=mat('oil'+spot,tex='denim_fabric',sc_=1.2,mul='#c93b2c',r=.3)
     for i,(x,y) in enumerate(((0,-2.25),(-2.1,-1.5),(2.15,-1.45))): box(x,y,.70,.95,.75,.03,tc,0,bev=.01); [rod((x+sx*.42,y+sy*.32,0),(x+sx*.42,y+sy*.32,.70),.018,mat('leg','#dcdcd6',.4)) for sx in(-1,1) for sy in(-1,1)]
     for x,y,a in((0,-1.62,PI),(-.98,-2.25,-PI/2),(.98,-2.2,PI/2),(-2.1,-.88,PI),(2.15,-.82,PI),(-1.3,-1.5,PI/2),(2.9,-1.5,PI/2)): asset('plastic_monobloc_chair_01',x,y,0,a)
     plate(.0,-2.13,.732,food); plate(.30,-2.33,.732,'rice'); plate(-2.05,-1.4,.732,'rice'); [lathe(x,y,.73,[(0,0),(.032,0),(.036,.15),(.014,.2),(.014,.225),(0,.225)],mat('bot%d'%i,c,.12)) for i,(x,y,c) in enumerate(((.24,-2.02,'#7a2a10'),(-.28,-2.05,'#bcd8df'),(2.3,-1.4,'#e07a1b')))]
     sky((.55,.78,1),1.2); sun(238,38,5.2); area((.9,-5.8,2.4),(0,-1.8,1.1),2.6,170,(1,.94,.84)); setup(.35); look((.34,-4.75,1.42),(.02,-1.35,1.44),24,3.8,(0,-1.75,1.2)); return [('hero','sit_table_idle_touch_face',24,(0,-1.64,0),-90,0),('F11','sit_table_idle_neutral_01',10,(.98,-2.16,0),180,0),('M08','sit_chair_idle_relaxed_01',30,(-2.1,-.92,0),-86,0),('F03b','idle_waiting_01',20,(1.15,-.72,0),95,0),('M05s','gestic_listen_relaxed_01',0,(.35,.62,.0),-95,0)]
-IN=dict(class_empty=class_empty,class_sleep=class_sleep,read_night=read_night,hostel_search=hostel_search,hostel_gist=hostel_gist,**{'eat_'+k:(lambda k:lambda:eat(k))(k) for k in SPOT})
+def party():
+    "an open-air night party on the field beside a hostel block"
+    fresh(); sky((.007,.013,.045),1.0); K=mat('spk','#141416',.55); G=mat('grl','#26272b',.35,.6)
+    gr=add([(-22,-14,0),(22,-14,0),(22,30,0),(-22,30,0)],[(0,1,2,3)],mat('pg',tex='concrete_floor_worn_001',sc_=.35,mul='#9a8f80',r=.85)); W=mat('blk',tex='painted_plaster_wall',sc_=.3,mul='#d8c48e',r=.85); B=mat('bnd','#8e2f22',.7); wl=mat('wlit','#ffd58a',.5,e=5); wd=mat('wdk','#141a22',.25); RF=mat('rf','#5a5148',.8)
+    Y=9.; box(0,Y+2,0,30,4,9.4,W,bev=0); [box(0,Y-.35,z,30,.9,.16,W,bev=0) or box(0,Y-.78,z+.16,30,.06,.85,B if k else W,bev=0) for k,z in enumerate((3.05,6.15))]; box(0,Y+1.6,9.4,31,6,.25,RF,bev=0)
+    for f in range(3):
+        for q in range(12): x=-13.2+q*2.4; lit=(q*7+f*5)%5 in(0,2); box(x,Y-.03,f*3.1+1.0,1.15,.05,1.25,wl if lit else wd,bev=0); [box(x+u*.3,Y-.07,f*3.1+1.0,.03,.03,1.25,mat('fr','#6d5a42',.6),bev=0) for u in(-1,0,1)]
+    [rod((-14.4+q*4.8,Y-.72,0),(-14.4+q*4.8,Y-.72,9.4),.13,W) for q in range(7)]
+    # canopy, sound and the DJ
+    P=[(-2.3,1.0),(2.3,1.0),(2.3,3.6),(-2.3,3.6)]; [rod((x,y,0),(x,y,2.5),.035,mat('tp','#d5d8dc',.35,.6)) for x,y in P]; tw,tb=mat('tw','#f1efe6',.8),mat('tb','#1f5fae',.8); V=[(*p,2.5) for p in P]+[(0,2.3,3.5)]; [add([V[a],V[(a+1)%4],V[4]],[(0,1,2)],tw if a%2 else tb) for a in range(4)]; [box((P[a][0]+P[(a+1)%4][0])/2,(P[a][1]+P[(a+1)%4][1])/2,2.24,4.6 if a%2==0 else .02,.02 if a%2==0 else 2.6,.27,tb if a%2 else tw,bev=0) for a in range(4)]
+    for sx in(-1,1):
+        for z in(0,1.02):
+            box(sx*2.95,.7,z,.86,.62,1.0,K,bev=.02)
+            for zz,q in((.36,1.),(.80,.42)): o=lathe(0,0,0,[(.0,.05),(.10*q,.03),(.27*q,.0),(.31*q,.02),(.31*q,-.01)],G,32); o.location=(sx*2.95,.385,z+zz); o.rotation_euler=(PI/2,0,0)
+    box(0,1.5,0,2.2,.7,.98,mat('dj','#c8392b',.7),bev=.02); box(-.4,1.5,.98,.42,.34,.07,K); box(.4,1.5,.98,.42,.34,.07,K); box(0,1.42,.98,.36,.25,.02,mat('lp','#8d9096',.4,.5)); box(0,1.55,.99,.36,.015,.25,mat('lp2','#9fd4ff',.3,e=2.5),tilt=-.25)
+    C=('#ffb14a','#ffd98a','#ff5a3c','#ffd24a','#4fc3ff'); T=[(-4.6,.6),(-4.4,-3.6),(4.4,-3.6),(4.6,.6)]; [rod((x,y,0),(x,y,3.7),.04,mat('pl','#6a5a48',.8)) for x,y in T]
+    for r,(a,b) in enumerate((((-4.6,.6,3.6),(4.4,-3.6,3.6)),((-4.4,-3.6,3.6),(4.6,.6,3.6)),((-4.6,.6,3.6),(4.6,.6,3.6)),((-4.4,-3.6,3.5),(4.4,-3.6,3.5)))):
+        n_=26; L=[tuple(a[k]+(b[k]-a[k])*i/n_-(.62*4*(i/n_)*(1-i/n_) if k==2 else 0) for k in range(3)) for i in range(n_+1)]; [rod(p,q,.005,K,5) for p,q in zip(L,L[1:])]
+        for i,p in enumerate(L[1:-1]): c=C[(i+r)%5]; o=lathe(0,0,0,[(0,-.09),(.03,-.072),(.04,-.042),(.024,-.012),(0,0)],mat('fb'+c,c,.3,e=9),10); o.location=p
+    [asset('plastic_monobloc_chair_01',x,y,0,a) for x,y,a in((-3.5,-1.2,1.9),(-3.7,-2.0,1.6),(3.5,-1.3,-1.8),(3.75,-2.2,-1.5))]; asset('plastic_crate_01',3.1,-.25,0,.3)
+    for x,y,z,c,e in((-3.3,.2,3.3,(1,.20,.40),190),(3.3,.2,3.3,(.16,.45,1),210),(0,.6,3.4,(1,.62,.22),130)): area((x,y,z),(x*.1,-2.2,.6),.4,e,c)
+    area((1.8,-5.6,2.8),(0,-2.2,1.1),1.6,130,(1,.80,.58)); area((-3.4,-4.6,2.6),(0,-2,1),1.2,45,(.65,.5,1)); bulb((-6,7.4,3),260,(1,.72,.40),.2); bulb((6,7.4,3),260,(1,.72,.40),.2); setup(.75)
+    look((.14,-5.75,1.22),(0,-1.6,1.60),24,2.8,(0,-2.75,1.2)); return [('hero','dancing_cool',30,(0,-2.75,0),-88,0),('F05','dancing_affective',20,(1.05,-1.75,0),-112,0),('M17','dancing_neutral',50,(-1.05,-1.70,0),-68,0),('F03b','dancing_neutral',10,(.55,-.7,0),-95,0),('M04b','dancing_cool',12,(-2.1,-.9,0),-60,0),('F11','cheer_03',10,(2.1,-.8,0),-120,0),('M05s','idle_neutral_01',5,(0,2.0,0),-90,0)]
+IN=dict(party=party,class_empty=class_empty,class_sleep=class_sleep,read_night=read_night,hostel_search=hostel_search,hostel_gist=hostel_gist,**{'eat_'+k:(lambda k:lambda:eat(k))(k) for k in SPOT})
 WHO={'M12':'Male_Adult_12','M18':'Male_Adult_18','M04':'Male_Adult_04','F08':'Female_Adult_08','F03':'Female_Adult_03','F17':'Female_Adult_17','M17':'Male_Adult_17','M08':'Male_Adult_08','F05':'Female_Adult_05','F11':'Female_Adult_11','M04b':'Male_Adult_04','F03b':'Female_Adult_03','F05b':'Female_Adult_05','M05s':'Male_Adult_17','FP2':'Female_Party_02'}
 def people_for(act,hero):
     P=[]
     for w,m,f0,at,face,l in act:
-        k=WHO[hero if w=='hero' else w]
+        k=WHO[hero if w=='hero' else ('F05' if hero[0]=='M' else 'M17') if w=='P' else w]
         if w!='hero' and k==WHO[hero]: k=WHO['M17' if k!='Male_Adult_17' and k[0]=='M' else 'FP2']
         P.append((Person(k),m,f0,at,face,l))
     return P
