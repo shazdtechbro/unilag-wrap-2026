@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UNILAG Wrapped 2026</title>
+<meta name="description" content="Your year at Akoka, brought to life. Ride through campus, tell your story and get a film of your 2026.">
+<meta property="og:title" content="UNILAG Wrapped 2026">
+<meta property="og:description" content="Your year at Akoka, brought to life. What does your 2026 look like?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/a/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b97cb">
+<link rel="icon" href="a/icon.png">
+<link rel="preload" href="a/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="land">
+<div id="stage" aria-hidden="true"><canvas id="sky"></canvas><canvas id="map"></canvas><div id="dim"></div></div>
+
+<main id="land">
+  <h1 id="hero"><span>UNILAG</span><span>WRAPPED</span></h1>
+  <p id="hero2">Your 2026 at Akoka, brought to life.</p>
+  <p id="cue">Scroll to come down</p>
+  <div id="signs"></div>
+  <section id="last" class="off">
+    <h2>What does your 2026 look like?</h2>
+    <button class="go" data-go="wrap">Wrap my year</button>
+    <button class="quiet" data-go="roam">Walk around campus first</button>
+  </section>
+  <div id="track"></div>
+</main>
+
+<nav id="bar"><button class="mini go" data-go="wrap">Wrap my year</button></nav>
+
+<section id="roam" class="off" aria-label="Explore the campus">
+  <div id="spot" class="off" role="status"></div>
+  <div class="dock"><button class="quiet" data-go="land">Back</button><label class="sun"><span>Morning</span><input id="hour" type="range" min="0" max="100" value="0" aria-label="Time of day"><span>Night</span></label><button class="go mini2" data-go="wrap">Wrap my year</button></div>
+</section>
+
+<section id="wrap" class="off" aria-label="Make your wrap"><header><button id="back" class="quiet">Back</button><ol id="stops"></ol></header><div id="sheet"><form id="card" autocomplete="off"></form></div></section>
+
+<section id="show" class="off" aria-label="Your wrap">
+  <canvas id="film" width="720" height="1280"></canvas>
+  <button id="again" class="off">Play again</button><button id="skip" class="quiet">Skip to my result</button>
+</section>
+
+<section id="done" class="off" aria-label="Share your wrap">
+  <div class="cols"><figure><img id="pic" alt="Your UNILAG Wrapped card"></figure>
+  <div class="act"><h2 id="dv"></h2><p id="dd"></p>
+    <button class="go" id="share">Share my video</button>
+    <p id="how">Pick WhatsApp, then My status. Your caption is already copied, so just paste it.</p>
+    <div class="row"><button class="quiet" id="replay">Watch it</button><button class="quiet" id="savev">Save video</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="link">Copy link</button></div>
+    <label class="cap">Your caption<textarea id="cap" rows="4"></textarea></label>
+    <a class="dev" id="dev" target="_blank" rel="noopener">Greet the dev<small>Shazily built this. Send him a message on WhatsApp.</small></a>
+    <button class="quiet" id="redo">Change my answers</button>
+  </div></div>
+</section>
+<footer id="foot"><p>Unofficial. Made by a student, not by the University of Lagos.</p><p>Your photos and stories stay on your phone. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><p><a class="devl" target="_blank" rel="noopener">Greet the dev</a></p></footer>
+<div id="toast" role="status"></div>
+<noscript>UNILAG Wrapped needs JavaScript to show the campus.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
