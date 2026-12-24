@@ -77,10 +77,11 @@ Bad captions, never write like this: "You balanced hard work and fun." "You surv
 Then:
 - title: who this student was in 2026, 2 to 4 words. Find the pattern of the WHOLE year: how they handled school, people, money, stress and enjoyment together, with their course and what they were into. Never from one single event or object. Somebody who lost a pot is not a pot person. Names in this spirit: The Calm One in Chaos, Last Minute Genius, Everybody's Plug, Unpaid Class Therapist, Akoka's Busiest Broke Person. Make a new one for this student that they would proudly post. Keep it right for any gender. No generic words like King, Queen, Survivor, Champion, Boss, Hustler, Juggler or Master.
 - line: one sentence starting with You that proves the title with two or three details from different sides of their year, at most 26 words.
-- degree: starts with B.Sc., at most 5 words after it, matching the title.
+- degree: a funny degree that starts with B.Sc. and has 1 to 4 words after it, like B.Sc. Hustle, B.Sc. Reading Overnight, B.Sc. Small Chops Management. Never their real course and never the title again.
+- Distances are one way only, so never write "and back".
 - feel: one sentence about the year as a whole (let what they are proud of or grateful for touch it if they told us), in you, at most 18 words, honest and warm, not a slogan.
 Reply with JSON only: {"parts":[{"part":0,"big":"","sub":"","t":""}],"title":"","line":"","degree":"","feel":""}`, JSON.stringify({ student: who, facts, parts, other_memories: others }), 1500);
     const got = (Array.isArray(out.parts) ? out.parts : []).map(p => ({ part: p.part | 0, big: str(p.big, 26), sub: str(p.sub, 130), t: str(p.t, 190) })).filter(p => parts[p.part] && p.t.length > 8); if (got.length < Math.min(2, parts.length)) return res.status(502).json({ error: 'thin' });
-    return res.status(200).json({ parts: got.map(p => parts[p.part].number_is_fixed ? { ...p, big: parts[p.part].headline } : p), title: str(out.title, 34), line: str(out.line, 190), degree: str(out.degree, 48), feel: str(out.feel, 140), model });
+    return res.status(200).json({ parts: got.map(p => parts[p.part].number_is_fixed ? { ...p, big: parts[p.part].headline } : p), title: str(out.title, 34), line: str(out.line, 190), degree: str(out.degree, 60).replace(/^(.{0,40})(\s.*)?$/, '$1'), feel: str(out.feel, 140), model });
   } catch (e) { console.error('writer', e.message); return res.status(502).json({ error: e.message.slice(0, 200) }); }
 }
