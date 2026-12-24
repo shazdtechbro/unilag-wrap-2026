@@ -16,8 +16,8 @@
 <link rel="icon" href="a/icon.png">
 <link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="a/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/map.json?v=2a9aa4a2" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=2a9aa4a2" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=2a9aa4a2"><link rel="modulepreload" href="map.js?v=2a9aa4a2"><link rel="modulepreload" href="stage.js?v=2a9aa4a2"><link rel="modulepreload" href="words.js?v=2a9aa4a2"><link rel="modulepreload" href="mind.js?v=2a9aa4a2"><link rel="modulepreload" href="know.js?v=2a9aa4a2">
-<link rel="stylesheet" href="style.css?v=2a9aa4a2">
+<link rel="preload" href="a/map.json?v=cbc679b6" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=cbc679b6" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=cbc679b6"><link rel="modulepreload" href="map.js?v=cbc679b6"><link rel="modulepreload" href="stage.js?v=cbc679b6"><link rel="modulepreload" href="words.js?v=cbc679b6"><link rel="modulepreload" href="mind.js?v=cbc679b6"><link rel="modulepreload" href="know.js?v=cbc679b6">
+<link rel="stylesheet" href="style.css?v=cbc679b6">
 <script>try{history.scrollRestoration='manual';history.replaceState(null,'')}catch(e){}scrollTo(0,0)</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
@@ -43,34 +43,35 @@
 
 <section id="show" class="off" aria-label="Your wrap">
   <canvas id="film" width="1080" height="1920"></canvas>
-  <div id="rdy"><h2 id="rt"></h2><p>Turn up your sound and go through it slowly.</p><div><button class="go" id="play" type="button">Play it</button><div class="two"><button id="save0" type="button" disabled>Save it</button><button id="share0" type="button" disabled>Share it</button></div><p id="rp" role="status">Making your video…</p></div></div>
+  <div id="rdy"><h2 id="rt"></h2><p>Turn up your sound and go through it slowly.</p><div><button class="go" id="play" type="button">Play it</button><div class="two"><button id="save0" type="button">Save it</button><button id="share0" type="button">Share it</button></div><p id="rp" role="status">Making your video…</p></div></div>
   <div id="bars" aria-hidden="true"></div><button id="skip" class="quiet" type="button">Skip</button>
   <div id="ctl"><button id="bk2" type="button" aria-label="Go back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx2" type="button"><span>Next</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section id="done" class="off" aria-label="Your Wrapped">
   <div class="top"><span id="crown"></span><p id="dn"></p><h2 id="dv"></h2></div>
-  <div class="reel"><img id="pic" alt="Your UNILAG Wrapped poster"><video id="vid" class="off" playsinline loop muted></video><span id="hear">Tap for sound</span><button id="shutv" type="button">Close</button></div>
-  <div class="take"><button class="go" id="share" type="button"><span>Share to WhatsApp Status</span></button><p id="how"></p><button id="retry" type="button" hidden>Make my video again</button><div class="two"><button id="savev" type="button">Download video</button><button id="full" type="button">Full view</button></div></div>
+  <div class="reel"><img id="pic" alt="Your UNILAG Wrapped poster"><div id="mk"><div id="mkc" aria-hidden="true"></div><p role="status">Your video is being made <b>0%</b><u><i></i></u></p></div><video id="vid" class="off" playsinline loop muted></video><span id="hear">Tap for sound</span><button id="shutv" type="button">Close</button></div>
+  <div class="take"><button id="savev" class="go" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span>Save my video</span></button><button class="go" id="share" type="button"><span>Share it on WhatsApp Status</span></button><p id="how"></p><button id="retry" type="button" hidden>Make my video again</button><button id="full" type="button">Watch it full screen</button></div>
   <div class="about"><p id="dd"></p><p id="dg"></p></div>
   <h3>What we noticed about you</h3><div id="find"></div>
   <h3 id="numh">Your year in numbers</h3><div id="nums"></div><p id="fine"></p>
   <h3>In 2027, you will most likely…</h3><ol id="nxt"></ol>
   <h3>What you earned</h3><div id="badges"></div>
   <label class="cap"><span>Your caption</span><textarea id="cap" rows="5"></textarea></label>
-  <div class="more2"><button id="savep" type="button">Download my poster</button><button id="link" type="button">Copy the link</button><button id="redo" type="button">Change my answers</button><button id="see" type="button">Explore UNILAG</button></div>
+  <button id="save2" type="button">Save my video</button><div class="more2"><button id="savep" type="button">Save the picture</button><button id="link" type="button">Copy the link</button><button id="redo" type="button">Change my answers</button><button id="see" type="button">Explore UNILAG</button></div>
 </section>
 <button id="mus" type="button" aria-pressed="true" aria-label="Turn the music off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <button id="devc" type="button" aria-haspopup="dialog"><img src="a/dev.webp" alt="" width="44" height="44"><span>Greet the dev</span></button>
 <input id="pick" type="file" accept="image/*,video/*" multiple tabindex="-1" aria-hidden="true">
 <dialog id="devd" aria-label="Greet the dev"><img src="a/dev.webp" alt="Shazily" width="96" height="96"><a class="site" href="https://shazily.tech" target="_blank" rel="noopener">shazily.tech</a><a class="devl go" target="_blank" rel="noopener">Say hi on WhatsApp</a><div class="row"><a class="quiet" href="https://shazily.tech" target="_blank" rel="noopener">See more projects</a><a class="quiet" href="https://www.linkedin.com/in/sanni-shazily-bba942266/" target="_blank" rel="noopener">LinkedIn</a></div><button class="shut" type="button">Close</button></dialog>
+<dialog id="outd" aria-label="Open in your browser"><p id="outw"></p><a id="outgo" class="go" target="_blank" rel="noopener"><span>Open in Chrome</span></a><button id="outcp" class="quiet" type="button">Copy the link</button><button id="outno" class="quiet" type="button">Continue here</button></dialog>
 <dialog id="whyd" aria-label="Privacy and credits">
   <p>A student made this for students. It is not an official University of Lagos website.</p>
   <p>Your pictures never leave your phone. If you allow it, an AI reads what you tap and type so it can write your film, and we don’t keep what you type. We count visits and the options people tap, without names, to see what 2026 looked like for UNILAG. You can turn the AI off on the first page.</p>
-  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Characters from Microsoft Rocketbox. Textures from Poly Haven. Campus sounds from Moodist.</p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Characters from Microsoft Rocketbox. Textures from Poly Haven. Campus sounds from Moodist. Some videos are made with h264-mp4-encoder by Trevor Sundberg.</p>
   <button class="shut" type="button">Close</button></dialog>
 <div id="toast" role="status"></div>
 <noscript>UNILAG Wrapped needs JavaScript to show the campus.</noscript>
-<script type="module" src="app.js?v=2a9aa4a2"></script>
+<script type="module" src="app.js?v=cbc679b6"></script>
 </body>
 </html>
