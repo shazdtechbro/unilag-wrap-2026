@@ -1,14 +1,14 @@
-import { World, flat, cl, mix, ease, EXT } from './map.js';
-import * as S from './stage.js';
-import * as M from './mind.js';
-import * as Wr from './writer.js';
-import * as HERO from './hero.js';
-import { INTO, COURSES, forYou } from './bank.js';
-import { eventsFor, howFar, andThen, isMed, isPharm, MED } from './know.js';
-import { PLACES, RIDE as RIDES, ASK, CAST, LEVELS, KIND, WHERE, HALLS, DEV, HI } from './words.js';
+import { World, flat, cl, mix, ease, EXT } from './map.js?v=3522dd09';
+import * as S from './stage.js?v=3522dd09';
+import * as M from './mind.js?v=3522dd09';
+import * as Wr from './writer.js?v=3522dd09';
+import * as HERO from './hero.js?v=3522dd09';
+import { INTO, COURSES, forYou } from './bank.js?v=3522dd09';
+import { eventsFor, howFar, andThen, isMed, isPharm, MED } from './know.js?v=3522dd09';
+import { PLACES, RIDE as RIDES, ASK, CAST, LEVELS, KIND, WHERE, HALLS, DEV, HI } from './words.js?v=3522dd09';
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }, show = (s, on) => $(s).classList.toggle('off', !on);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wide = () => innerWidth >= 760;
-const meta = await (await fetch('a/map.json')).json(), W = new World(meta, () => { }); setTimeout(() => { for (let x = 0; x < W.m.levels[0].nx; x++) for (let y = 0; y < W.m.levels[0].ny; y++) W.tile('day', 0, x, y); }, 900); try { S.setMeta(await (await fetch('a/p/scenes.json')).json()); } catch { }
+const meta = await (await fetch('a/map.json?v=3522dd09')).json(), W = new World(meta, () => { }); setTimeout(() => { for (let x = 0; x < W.m.levels[0].nx; x++) for (let y = 0; y < W.m.levels[0].ny; y++) W.tile('day', 0, x, y); }, 900); try { S.setMeta(await (await fetch('a/p/scenes.json?v=3522dd09')).json()); } catch { }
 const map = $('#map'), g = map.getContext('2d', { alpha: false }), skyc = $('#sky'), sg = skyc.getContext('2d', { alpha: false }), act = $('#act'), ag = act.getContext('2d'); let vw = 0, vh = 0, dpr = 1, q = 1, VH = 0;
 for (const [k, f] of [['im', 'sprites'], ['nt', 'sprites_n']]) if (meta.sprites) { const i = new Image(); i.onload = () => W.sprites[k] = i; i.src = `a/${f}.webp`; }
 function size() { vw = innerWidth; vh = Math.max(innerHeight, $('#stage').clientHeight); dpr = Math.min(devicePixelRatio || 1, wide() ? 1.75 : 2) * q; for (const c of [map, skyc]) { c.width = Math.round(vw * dpr); c.height = Math.round(vh * dpr); } if (!VH || vw !== size.w || Math.abs(innerHeight - VH) > 160) { size.w = vw; VH = innerHeight; } const ah = wide() ? vh * .9 : vh, aw = wide() ? ah * .5625 : vw, ad = Math.min(window.devicePixelRatio || 1, 3, 2560 / ah); act.width = Math.round(aw * ad); act.height = Math.round(ah * ad); act.style.width = aw + 'px'; act.style.height = ah + 'px'; const lc = $('#lens'), ld = Math.min(window.devicePixelRatio || 1, 2); lc.width = Math.round(vw * ld); lc.height = Math.round(vh * ld); } addEventListener('resize', size); size();
@@ -108,8 +108,8 @@ let script = null; const plain = short => M.story(A, { short, host: location.hos
 const data = sh => Wr.apply(plain(sh), script); const writeIt = async () => { script = null; if (A.ai === false) return; script = await Wr.write(A, plain(false), infoOf()); };
 
 // ---- the film and sharing
-let F, blob, job, short = false; const mod = () => F ??= import('./film.js');
-const snd = new Audio('a/track.m4a'); snd.preload = 'none'; const unlock = () => { try { const p = snd.play(); snd.pause(); p?.catch(() => 0); } catch { } }; // phones only allow sound that starts from a tap
+let F, blob, job, short = false; const mod = () => F ??= import('./film.js?v=3522dd09');
+const snd = new Audio('a/track.m4a?v=3522dd09'); snd.preload = 'none'; const unlock = () => { try { const p = snd.play(); snd.pause(); p?.catch(() => 0); } catch { } }; // phones only allow sound that starts from a tap
 async function reveal(sh = false) { unlock(); $('#devc').classList.remove('on'); const m = await mod(); short = sh; blob = null; mode = 'show'; document.body.dataset.mode = 'show'; show('#wrap', false); show('#done', false); show('#show', true); hist('film'); if (!sh || !script) { m.note($('#film'), 'Reading your story and writing your film…'); await writeIt(); if (mode !== 'show') return; } const d = data(sh); const j = job = m.make(W, d); j.then(b => { if (job === j) { blob = b; ready(); } }).catch(e => { if (job === j) { console.warn('film', e); blob = false; ready(); } }); await m.play(W, d, $('#film'), snd); if (mode === 'show') finish(); }
 $('#skip').onclick = () => { F?.then(m => m.stop()); if (mode === 'show') finish(); };
 const ready = () => { const b = $('#share'); if (blob) { b.disabled = false; b.textContent = 'Share my video'; } else if (blob === false) { b.disabled = false; b.textContent = 'Share my picture'; $('#how').textContent = 'This browser can’t make the video. Open this site in Chrome to get your film, or share the picture for now.'; $('#savev').disabled = $('#shortb').disabled = true; } else { b.textContent = 'We are finishing your video…'; b.disabled = true; } };
@@ -124,7 +124,7 @@ $('#devc').onclick = () => $('#devd').showModal(); $('#devd').onclick = e => { i
 // ---- music: our own loop, softly, from the first tap. It steps aside for the film
 const tune = (() => { let cx, gain, node, ready, off = false; try { off = localStorage['unilag-music'] === 'off'; } catch { } const B = $('#mus'), want = () => !off && mode !== 'show' && !document.hidden, paint = () => { B.setAttribute('aria-pressed', !off); B.setAttribute('aria-label', off ? 'Turn the music on' : 'Turn the music off'); };
   const level = () => { if (!gain) return; const g1 = gain.gain, t = cx.currentTime; g1.cancelScheduledValues(t); g1.setTargetAtTime(want() ? .30 : 0, t, want() ? .5 : .12); if (want() && cx.state !== 'running') cx.resume().catch(() => 0); };
-  const start = async () => { if (off || ready) return level(); ready = 1; try { cx = new (window.AudioContext || window.webkitAudioContext)(); cx.resume().catch(() => 0); gain = cx.createGain(); gain.gain.value = 0; gain.connect(cx.destination); const b = await (await fetch('a/loop.m4a')).arrayBuffer(), buf = await new Promise((r, j) => { const p = cx.decodeAudioData(b, r, j); p?.then?.(r, j); }); node = cx.createBufferSource(); node.buffer = buf; node.loop = true; const bar = 60 / 112 * 4; node.loopStart = bar; node.loopEnd = bar * 17; node.connect(gain); node.start(0, 0); level(); } catch (e) { ready = 0; console.warn('music', e); } };
+  const start = async () => { if (off || ready) return level(); ready = 1; try { cx = new (window.AudioContext || window.webkitAudioContext)(); cx.resume().catch(() => 0); gain = cx.createGain(); gain.gain.value = 0; gain.connect(cx.destination); const b = await (await fetch('a/loop.m4a?v=3522dd09')).arrayBuffer(), buf = await new Promise((r, j) => { const p = cx.decodeAudioData(b, r, j); p?.then?.(r, j); }); node = cx.createBufferSource(); node.buffer = buf; node.loop = true; const bar = 60 / 112 * 4; node.loopStart = bar; node.loopEnd = bar * 17; node.connect(gain); node.start(0, 0); level(); } catch (e) { ready = 0; console.warn('music', e); } };
   for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, ev => { if (ev.target?.closest?.('#mus')) return; start(); }, { passive: true }); document.addEventListener('visibilitychange', level); B.onclick = () => { off = !off; try { localStorage['unilag-music'] = off ? 'off' : 'on'; } catch { } paint(); off ? level() : start(); }; paint(); let was; setInterval(() => { if (was !== mode) { was = mode; level(); } }, 120); return { level, get state() { return { off, ctx: cx?.state, vol: gain?.gain.value, mode }; } }; })();
 // ---- moving between parts
 let keepY = 0; const hist = k => { try { history.pushState({ k }, ''); } catch { } }; function go(m, push = true) { pts.clear(); pinch = 0; if (mode === 'land') keepY = scrollY; F?.then(x => x.stop()); mode = m; document.body.dataset.mode = m; for (const [s, k] of [['#roam', 'roam'], ['#wrap', 'wrap'], ['#show', 'show'], ['#done', 'done']]) show(s, k === m); $('#dim').style.opacity = 0; scene = null; $('#lens').style.visibility = 'hidden'; $('#devc').classList.toggle('on', m === 'done'); act.style.left = ''; if (m === 'land') requestAnimationFrame(() => scrollTo(0, keepY)); if (m === 'roam') { nGoal = 0; gold = 0; $('#hour').value = 0; Object.assign(goal, place('senate')); goal.z *= .8; clampG(goal); say('This is your school, walk around.', 'Drag to move, pinch or use + and − to zoom, and tap any place you know.', 6000); } if (m === 'wrap') { mod(); ask(0); } if (push) hist(m); }
