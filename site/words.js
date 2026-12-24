@@ -15,7 +15,8 @@ export const RIDE = [
   { sc: 'lagoon', b: 'But it was never just about school. It was about the people you did it with.', side: 'top' },
   { sc: 'senate_win', b: 'And after all the stress, some things still worked out.', side: 'top' } ];
 
-export const CAST = [['F08', 'Female'], ['M12', 'Male'], ['F03', 'Female'], ['M18', 'Male'], ['F17', 'Female'], ['M04', 'Male']];
+// the newer ones show by themselves once all their pictures are in
+export const CAST = [['F08', 'Female'], ['M12', 'Male'], ['F03', 'Female'], ['M18', 'Male'], ['F17', 'Female'], ['M04', 'Male'], ['F06', 'Female in hijab'], ['B04', 'Male, bald'], ['FP2', 'Female with afro'], ['M15', 'Male in kaftan'], ['F10', 'Female in khimar'], ['MF2', 'Female in ward coat'], ['MM1', 'Male in ward coat']];
 export const LEVELS = ['100L', '200L', '300L', '400L', '500L', '600L', 'Postgraduate', 'Just graduated'], KIND = ['I’m a fresher', 'I’m a returning student', 'I’m in final year', 'I just graduated'], WHERE = ['On campus', 'Off campus', 'I came from home', 'A bit of both'];
 export const HALLS = ['King Jaja', 'Moremi', 'Mariere', 'Eni Njoku', 'Makama Bida', 'Fagunwa', 'Madam Tinubu (MTH)', 'Sodeinde', 'Biobaku', 'Kofo Ademola', 'Queen Amina', 'Honours', 'El-Kanemi', 'Henry Carr', 'Erastus Akingbola', 'Women Society', 'Another hostel'];
 const o = (t, c, s, g, at) => ({ t, c, s, g, at });
