@@ -38,7 +38,7 @@
 
 <section id="roam" class="off" aria-label="Explore the campus">
   <div id="spot" class="off" role="status"></div>
-  <div class="dock"><button class="quiet" data-go="land">Back</button><label class="sun"><span>Morning</span><input id="hour" type="range" min="0" max="100" value="0" aria-label="Time of day"><span>Night</span></label><button class="go mini2" data-go="wrap">Wrap my year</button></div>
+  <div class="zoom"><button type="button" data-z="1.6" aria-label="Zoom in">+</button><button type="button" data-z=".62" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="See the whole school">All</button></div><div class="dock"><button class="quiet" data-go="land">Back</button><label class="sun"><span>Morning</span><input id="hour" type="range" min="0" max="100" value="0" aria-label="Time of day"><span>Night</span></label><button class="go mini2" data-go="wrap">Wrap my year</button></div>
 </section>
 
 <section id="wrap" class="off" aria-label="Make your wrap"><header><button id="back" class="quiet">Back</button><ol id="stops"></ol></header><div id="sheet"><form id="card" autocomplete="off"></form></div></section>
@@ -55,12 +55,12 @@
     <p id="how">Choose WhatsApp, then My status. I have copied your caption for you, so just paste it there.</p>
     <div class="row"><button class="quiet" id="replay">Watch it again</button><button class="quiet" id="shortb">Make a short one for Status</button><button class="quiet" id="savev">Save video</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="flip">Use my photo on the card</button><button class="quiet" id="link">Copy link</button></div><div id="nums"></div>
     <label class="cap">Your caption<textarea id="cap" rows="4"></textarea></label>
-    <div class="dev"><img src="a/me.webp" alt="Shazily" loading="lazy"><a class="site" href="https://shazily.tech" target="_blank" rel="noopener">shazily.tech</a><a class="devl big" target="_blank" rel="noopener">Greet the dev</a></div>
     <button class="quiet" id="redo">Change my answers</button>
   </div></div>
 </section>
+<button id="devc" type="button" aria-haspopup="dialog"><img src="a/me.webp" alt="" width="44" height="44"><span>Greet the dev</span></button>
+<dialog id="devd" aria-label="Greet the dev"><img src="a/me.webp" alt="Shazily" width="96" height="96"><a class="site" href="https://shazily.tech" target="_blank" rel="noopener">shazily.tech</a><a class="devl go" target="_blank" rel="noopener">Say hi on WhatsApp</a><div class="row"><a class="quiet" href="https://shazily.tech" target="_blank" rel="noopener">See more projects</a><a class="quiet" href="https://www.linkedin.com/in/sanni-shazily-bba942266/" target="_blank" rel="noopener">LinkedIn</a></div><button class="shut" type="button">Close</button></dialog>
 <footer id="foot">
-  <section class="me"><img src="a/me.webp" alt="Shazily" width="288" height="288" loading="lazy"><a class="site" href="https://shazily.tech" target="_blank" rel="noopener">shazily.tech</a><a class="devl big" target="_blank" rel="noopener">Greet the dev</a></section>
   <p>A student made this for students. It is not an official University of Lagos website.</p>
   <p>Your pictures never leave your phone. If you allow it, an AI reads what you tap and type so it can write your film, and this site doesn’t save it.</p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Characters from Microsoft Rocketbox. Textures from Poly Haven.</p>
