@@ -1,6 +1,7 @@
-import { INTO } from './bank.js?v=b9b30c3e';
+import { INTO } from './bank.js?v=f02d8517';
 // Talks to the story writer. If it can't be reached, the site's own rules write the film instead.
-const post = async (b, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch('api/story', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), signal: c.signal }); if (!r.ok) throw Error('writer ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
+let used = 0, free = false; // on the free AI each student gets two written questions, so the day's limit reaches more people. The film is always written
+const post = async (b, ms) => { if (b.mode && free && used >= 2) throw Error('the free questions are used'); const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch('api/story', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), signal: c.signal }); if (!r.ok) throw Error('writer ' + r.status); const j = await r.json(); if (b.mode) { used++; if (/^(gemini-|qwen\/|openai\/gpt-oss-20b)/.test(j.model || '')) free = true; } return j; } finally { clearTimeout(t); } };
 let down = 0, asked = 0; const done = new Map();
 export async function follow(text) { if (down > 3 || asked >= 9) return null; asked++; try { return await post({ mode: 'ask', text }, 7000); } catch { down++; return null; } }
 const who = A => ({ name: A.name, course: A.course, into: (A.into || []).map(k => INTO.find(x => x[0] === k)?.[1]).filter(Boolean).concat((A.own?.into || []).map(m => m.t)) });
