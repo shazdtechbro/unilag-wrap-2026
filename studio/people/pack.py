@@ -3,6 +3,11 @@ import cv2,numpy as np,json,glob,os,struct,sys,io
 from PIL import Image
 from between import mid
 R=sys.argv[1]; O='/home/claude/w/a/p/'; os.makedirs(O,exist_ok=True); W,H=720,1280; J=O+'scenes.json'; M=json.load(open(J)) if os.path.exists(J) else {}; CH=['F08','M12','F03','M18','F17','M04']; k3=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))
+def edge(sh,b,r=70.): # shadows that run past the edge of the drawn area fade out
+    h,w=sh; yy,xx=np.mgrid[0:h,0:w]; e=np.full((h,w),1.)
+    for on,d in((b[0]>.004,xx),(b[1]<.996,w-1-xx),(b[3]<.996,yy),(b[2]>.004,h-1-yy)):
+        if on: e=np.minimum(e,d/r)
+    return e
 def diff(P,fr,b):
     h,ww=fr[0].shape[:2]; x0,y1=int(b[0]*W),int(H-b[3]*H); best=(1e9,0,0)
     for dy in range(-2,3):
@@ -19,12 +24,7 @@ for f in sorted(glob.glob(R+'*.json')):
     n=os.path.basename(f)[:-5]; s,c=n.rsplit('_',1)
     if c not in CH or not os.path.exists(R+s+'.jpg') or c in M.get(s,{}).get('real',{}): continue
     j=json.load(open(f)); st=j['step']; b=j['b']; ids=range(0,36,st); P=np.array(Image.open(R+s+'.jpg').convert('RGB'))
-    if j['rgba']: im=[np.array(Image.open(R+f'{n}_{i:02d}.webp').convert('RGBA')) for i in ids]; fr=[x[...,:3] for x in im]; h_,w_=fr[0].shape[:2]; yy,xx=np.mgrid[0:h_,0:w_]; e=np.full((h_,w_),1.); r=70. # shadows that run past the edge of the drawn area fade out
-        if b[0]>.004: e=np.minimum(e,xx/r)
-        if b[1]<.996: e=np.minimum(e,(w_-1-xx)/r)
-        if b[3]<.996: e=np.minimum(e,yy/r)
-        if b[2]>.004: e=np.minimum(e,(h_-1-yy)/r)
-        A=[np.where(x[...,3]<9,0,np.where(x[...,:3].max(2)<14,x[...,3]*e,x[...,3])).astype(np.uint8) for x in im]; X,Y=round(b[0]*W),H-round(b[3]*H); X=min(X,W-fr[0].shape[1]); Y=max(0,min(Y,H-fr[0].shape[0]))
+    if j['rgba']: im=[np.array(Image.open(R+f'{n}_{i:02d}.webp').convert('RGBA')) for i in ids]; fr=[x[...,:3] for x in im]; e=edge(fr[0].shape[:2],b); A=[np.where(x[...,3]<9,0,np.where(x[...,:3].max(2)<14,x[...,3]*e,x[...,3])).astype(np.uint8) for x in im]; X,Y=round(b[0]*W),H-round(b[3]*H); X=min(X,W-fr[0].shape[1]); Y=max(0,min(Y,H-fr[0].shape[0]))
     else: fr=[np.array(Image.open(R+f'{n}_{i:02d}.jpg').convert('RGB')) for i in ids]; A,X,Y=diff(P,fr,b)
     if st==2: # walking and dancing: make the in-between frames
         Z=[np.dstack([F,a]) for F,a in zip(fr,A)]; Q=[]
