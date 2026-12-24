@@ -16,8 +16,8 @@
 <link rel="icon" href="a/icon.png">
 <link rel="preload" href="a/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="a/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="a/map.json?v=faf802fa" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=faf802fa" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=faf802fa"><link rel="modulepreload" href="map.js?v=faf802fa"><link rel="modulepreload" href="stage.js?v=faf802fa"><link rel="modulepreload" href="words.js?v=faf802fa"><link rel="modulepreload" href="mind.js?v=faf802fa"><link rel="modulepreload" href="know.js?v=faf802fa">
-<link rel="stylesheet" href="style.css?v=faf802fa">
+<link rel="preload" href="a/map.json?v=933ea4d8" as="fetch" crossorigin><link rel="preload" href="a/p/scenes.json?v=933ea4d8" as="fetch" crossorigin><link rel="modulepreload" href="app.js?v=933ea4d8"><link rel="modulepreload" href="map.js?v=933ea4d8"><link rel="modulepreload" href="stage.js?v=933ea4d8"><link rel="modulepreload" href="words.js?v=933ea4d8"><link rel="modulepreload" href="mind.js?v=933ea4d8"><link rel="modulepreload" href="know.js?v=933ea4d8">
+<link rel="stylesheet" href="style.css?v=933ea4d8">
 <script>try{history.scrollRestoration='manual';history.replaceState(null,'')}catch(e){}scrollTo(0,0)</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
@@ -26,48 +26,46 @@
 
 <main id="land">
   <h1 id="hero"><span>UNILAG</span><span>WRAPPED</span></h1>
-  <p id="hero2">How was your 2026 at UNILAG?</p>
-  <button id="cue" type="button">Enter school</button>
-  <div id="signs"></div>
-  <section id="last" class="off">
-    <h2>What does your 2026 look like?</h2>
-    <button class="go" data-go="wrap">Wrap my year</button>
-    <button class="quiet" data-go="roam">Walk around campus first</button>
-  </section>
-  <div id="track"></div>
+  <img id="mark" src="a/logo.webp" alt="University of Lagos" width="76" height="76">
+  <p id="hero2">Look back on your year at the University of First Choice.</p>
+  <div id="ways"><button class="go" id="start" type="button">Wrap my year</button><button id="explore" type="button">Explore UNILAG</button></div>
+  <footer id="foot">Made by a student, for students. Not an official University of Lagos website. <button id="why" type="button">Privacy and credits</button></footer>
 </main>
 
-
-<section id="roam" class="off" aria-label="Explore the campus">
-  <div id="spot" class="off" role="status"></div>
-  <div class="zoom"><button type="button" data-z="1.6" aria-label="Zoom in">+</button><button type="button" data-z=".62" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="See the whole school">All</button></div><div class="dock"><button class="quiet" data-go="land">Back</button><label class="sun"><span>Morning</span><input id="hour" type="range" min="0" max="100" value="0" aria-label="Time of day"><span>Night</span></label><button class="go mini2" data-go="wrap">Wrap my year</button></div>
+<section id="wrap" class="off" aria-label="Your year">
+  <div class="topfade"></div><div class="lowfade"></div>
+  <header><button id="back" type="button" aria-label="Go back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="prog"><p id="chap"></p><ol id="stops" aria-hidden="true"></ol></div></header>
+  <div id="name" aria-live="polite"></div>
+  <div id="q" aria-live="polite"><h2 id="qh"></h2><p id="qs"></p></div>
+  <div id="low"><div id="ans"></div><button id="next" type="button"><span>Continue</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+  <div id="guide" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
 </section>
-
-<section id="wrap" class="off" aria-label="Make your wrap"><header><button id="back" class="quiet">Back</button><ol id="stops"></ol></header><div id="sheet"><form id="card" autocomplete="off"></form></div></section>
 
 <section id="show" class="off" aria-label="Your wrap">
   <canvas id="film" width="1080" height="1920"></canvas>
   <button id="again" class="off">Play again</button><button id="skip" class="quiet">Skip to my result</button>
 </section>
 
-<section id="done" class="off" aria-label="Share your wrap">
-  <div class="stagebox"><img id="pic" alt="Your UNILAG Wrapped card"><video id="vid" class="off" playsinline loop muted></video><span id="hear">Tap for sound</span></div>
-  <div class="cols"><div class="act"><h2 id="dv"></h2><p id="dd"></p><p id="how"></p>
-    <div class="row"><button class="quiet" id="shortb">Make a short one for Status</button><button class="quiet" id="replay">Watch it again</button><button class="quiet" id="savep">Share picture</button><button class="quiet" id="flip">Use my photo on the card</button><button class="quiet" id="link">Copy link</button><button class="quiet" id="redo">Change my answers</button></div>
-    <label class="cap">Your caption<textarea id="cap" rows="4"></textarea></label></div>
-    <div id="nums"></div></div>
-  <div class="take"><b id="tt"></b><button class="go" id="savev">Save video</button><button class="quiet" id="share">Share</button><button id="down" type="button" aria-label="See your numbers">Your numbers</button></div>
+<section id="done" class="off" aria-label="Your Wrapped">
+  <div class="top"><span id="crown"></span><p id="dn"></p><h2 id="dv"></h2></div>
+  <div class="reel"><img id="pic" alt="Your UNILAG Wrapped poster"><video id="vid" class="off" playsinline loop muted></video><span id="hear">Tap for sound</span><button id="shutv" type="button">Close</button></div>
+  <div class="take"><button class="go" id="share" type="button"><span>Share to WhatsApp Status</span></button><p id="how"></p><div class="two"><button id="savev" type="button">Download video</button><button id="full" type="button">Full view</button></div></div>
+  <div class="about"><p id="dd"></p><p id="dg"></p></div>
+  <h3 id="numh">Your year in numbers</h3><div id="nums"></div><p id="fine"></p>
+  <h3>What you earned</h3><div id="badges"></div>
+  <label class="cap"><span>Your caption</span><textarea id="cap" rows="5"></textarea></label>
+  <div class="more2"><button id="savep" type="button">Download my poster</button><button id="link" type="button">Copy the link</button><button id="redo" type="button">Change my answers</button><button id="see" type="button">Explore UNILAG</button></div>
 </section>
 <button id="mus" type="button" aria-pressed="true" aria-label="Turn the music off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <button id="devc" type="button" aria-haspopup="dialog"><img src="a/dev.webp" alt="" width="44" height="44"><span>Greet the dev</span></button>
 <dialog id="devd" aria-label="Greet the dev"><img src="a/dev.webp" alt="Shazily" width="96" height="96"><a class="site" href="https://shazily.tech" target="_blank" rel="noopener">shazily.tech</a><a class="devl go" target="_blank" rel="noopener">Say hi on WhatsApp</a><div class="row"><a class="quiet" href="https://shazily.tech" target="_blank" rel="noopener">See more projects</a><a class="quiet" href="https://www.linkedin.com/in/sanni-shazily-bba942266/" target="_blank" rel="noopener">LinkedIn</a></div><button class="shut" type="button">Close</button></dialog>
-<footer id="foot">
+<dialog id="whyd" aria-label="Privacy and credits">
   <p>A student made this for students. It is not an official University of Lagos website.</p>
-  <p>Your pictures never leave your phone. If you allow it, an AI reads what you tap and type so it can write your film, and we don’t keep what you type. We count visits and the options people tap, without names, to see what 2026 looked like for UNILAG. You can turn that off before you start.</p>
+  <p>Your pictures never leave your phone. If you allow it, an AI reads what you tap and type so it can write your film, and we don’t keep what you type. We count visits and the options people tap, without names, to see what 2026 looked like for UNILAG. You can turn the AI off on the first page.</p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Characters from Microsoft Rocketbox. Textures from Poly Haven.</p>
-</footer>
+  <button class="shut" type="button">Close</button></dialog>
 <div id="toast" role="status"></div>
 <noscript>UNILAG Wrapped needs JavaScript to show the campus.</noscript>
-<script type="module" src="app.js?v=faf802fa"></script>
+<script type="module" src="app.js?v=933ea4d8"></script>
 </body>
 </html>
