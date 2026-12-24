@@ -1,0 +1,20 @@
+// Anonymous counting for the owner's page: how far a visit goes, and the options tapped when the student leaves the box ticked.
+// Never names, typed stories or pictures. Private answers (loss, heartbreak, faith) are left out here, before anything is sent.
+import { INTO, COURSES } from './bank.js?v=45a7cd67';
+import { ASK, LEVELS, WHERE } from './words.js?v=45a7cd67';
+const rid = () => { const a = crypto.getRandomValues(new Uint8Array(12)); return [...a].map(x => x.toString(16).padStart(2, '0')).join(''); };
+let who, back = false; try { who = localStorage['unilag-who']; back = !!who; if (!who) localStorage['unilag-who'] = who = rid(); } catch { who = rid(); }
+const p = { id: rid(), who, back, secs: 0, stage: 0, depth: 0, land: 'sky', qn: 0, qmax: 0, shared: [], places: 0, ref: (() => { try { const h = document.referrer && new URL(document.referrer).host; return h && h !== location.host ? h.replace(/^(www|m|l|lm)\./, '') : ''; } catch { return ''; } })() };
+const on = /vercel\.app$/.test(location.host) || location.hash === '#count', PRIVATE = /faith|loss/, SECRET = /lost somebody|heart was broken|faith|God|missed my family/i; let T0 = performance.now(), on_ = true, dirty = 1, last = 0, tm, get = () => null;
+const secs = () => { if (on_) { p.secs += (performance.now() - T0) / 1000; T0 = performance.now(); } return Math.round(p.secs); };
+const send = beacon => { if (!on || !dirty) return; dirty = 0; last = performance.now(); clearTimeout(tm); tm = 0; const body = JSON.stringify({ ...p, secs: secs(), d: p.stage >= 2 ? get() : null }); if (beacon && navigator.sendBeacon) navigator.sendBeacon('api/pulse', new Blob([body], { type: 'application/json' })); else fetch('api/pulse', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => { }); };
+const later = ms => { dirty = 1; if (!tm) tm = setTimeout(() => { tm = 0; send(); }, ms ?? Math.max(1500, 12000 - (performance.now() - last))); };
+export const answers = f => { get = f; };
+export const land = (sc, pct) => { if (pct > p.depth) p.depth = pct; if (sc !== p.land && p.stage < 1) { p.land = sc; later(); } };
+export const stage = n => { if (n > p.stage) { p.stage = n; later(400); } };
+export const question = (id, n, max) => { p.qid = id; p.qn = Math.max(p.qn, n); p.qmax = max; later(); };
+export const did = (k, v) => { if (k === 'shared') { if (p.shared.includes(v)) return; p.shared.push(v); if (p.stage < 5) p.stage = 5; } else if (k === 'places') p.places++; else p[k] = true; later(k === 'places' ? undefined : 400); };
+// only the site's own options go out. Anything the student typed is counted, not sent
+export function sum(A, extra) { if (A.count === false) return null; const own = {}, pick = id => (A.picks?.[id] || []).map(i => (A.dyn?.[id]?.o || ASK.find(q => q.id === id)?.o)?.[i]).filter(o => o && !PRIVATE.test(o.g || '') && !SECRET.test(o.t)).map(o => o.t), c = (A.course || '').trim().toLowerCase(), course = COURSES.find(x => x.toLowerCase() === c) || (c ? 'Another course' : ''); return { course, level: LEVELS[A.level], stay: WHERE[A.where], halls: (A.hall || []).filter(h => extra.halls.includes(h)), into: (A.into || []).filter(k => k !== 'faith').map(k => INTO.find(x => x[0] === k)?.[1]), events: extra.events, school: pick('school'), hostel: pick('hostel'), food: pick('food'), commute: pick('commute'), move: pick('move'), people: pick('people'), feel: pick('feel'), char: A.char, title: extra.title, num: { ...(A.numSet ? A.num : {}), ...extra.facts }, made: extra.made, energy: extra.energy, photos: A.photos?.length || 0, typed: Object.values(A.own || {}).reduce((n, l) => n + (l?.length || 0), 0), ai: A.ai !== false }; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { secs(); on_ = false; dirty = 1; send(true); } else { on_ = true; T0 = performance.now(); } }); addEventListener('pagehide', () => { dirty = 1; send(true); });
+setInterval(() => { if (!document.hidden) { dirty = 1; send(); } }, 45000); later(1500);
