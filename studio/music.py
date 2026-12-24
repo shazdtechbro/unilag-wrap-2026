@@ -1,6 +1,6 @@
 # Original track: 112 bpm highlife guitar over an amapiano-style log drum. Made from scratch, no samples.
 import numpy as np, subprocess
-sr=44100; bpm=112; bt=60/bpm; bar=4*bt; bars=24; N=int(sr*(bars*bar+1.5)); L=np.zeros(N); R=np.zeros(N); rng=np.random.default_rng(4)
+sr=44100; bpm=112; bt=60/bpm; bar=4*bt; bars=39; BODY=34; N=int(sr*(bars*bar+1.5)); L=np.zeros(N); R=np.zeros(N); rng=np.random.default_rng(4)
 def put(s,t,g=1,p=0):
     i=int(t*sr); n=min(len(s),N-i)
     if n>0 and i>=0: L[i:i+n]+=s[:n]*g*np.sqrt((1-p)/2)*1.41; R[i:i+n]+=s[:n]*g*np.sqrt((1+p)/2)*1.41
@@ -20,19 +20,26 @@ def pad(ms,d): t=T(d); x=sum(np.sin(2*np.pi*hz(m)*t+k)+.35*np.sin(4*np.pi*hz(m)*
 CH=[(55,[62,67,71,74]),(52,[64,67,71,76]),(48,[64,67,72,76]),(50,[62,66,69,74])]  # G Em C D
 RIFF=[(0,74),(.5,71),(1,74),(1.5,79),(2,78),(2.5,74),(3,71),(3.5,69)],[(0,76),(.5,71),(1,79),(1.5,76),(2.25,74),(3,71),(3.5,67)],[(0,76),(.5,72),(1,76),(1.5,79),(2,76),(2.5,74),(3,72),(3.5,74)],[(0,74),(.5,69),(1,78),(1.5,74),(2,76),(2.5,78),(3,81),(3.5,78)]
 for b in range(bars):
-    t0=b*bar; rt,ch=CH[b%4]; full=b>=2; end=b>=bars-1
+    t0=b*bar; rt,ch=CH[b%4]; full=b>=2 and b!=BODY; end=b>=bars-1; brk=b==BODY; rt,ch=CH[(b-BODY-1)%4] if b>BODY else (rt,ch)
     put(pad(ch,bar+.25),t0,.10 if full else .15)
-    if not end:
-        for i,(q,m) in enumerate(RIFF[b%4]): x=pluck(m,.55); put(x,t0+q*bt+(.012 if i%2 else 0),.30 if full else .24,-.35); 
+    ri=(b-BODY-1)%4 if b>BODY else b%4
+    if brk: # everything stops, the roll builds, then the title lands on the next bar
+        put(kick(),t0,.7); put(log_(31,1.2),t0,.5)
+        for k in range(16): put(clap(),t0+bar/2+k*bar/32,.05+.028*k,(-1)**k*.2)
+        n_=T(bar*.98); w_=hp(rng.normal(0,1,len(n_)),.6); put(w_*(n_/n_[-1])**2.6*.22,t0)
+        for i,m in enumerate([62,67,71,74,79,83]): put(pluck(m,.5),t0+bar/2+i*bar/12,.20,-.4+.16*i)
+    if b==BODY+1: put(kick(),t0,.9); put(log_(31,1.6),t0,.7); [put(pluck(m,1.8),t0+i*.018,.34,-.5+.2*i) for i,m in enumerate([55,62,67,71,74,79])]; c_=T(2.2); put(hp(rng.normal(0,1,len(c_)),.8)*np.exp(-c_*2.4)*.22,t0)
+    if not end and not brk:
+        for i,(q,m) in enumerate(RIFF[ri]): x=pluck(m,.55); put(x,t0+q*bt+(.012 if i%2 else 0),.30 if full else .24,-.35); 
         if b%8>=4 or b>=18:
-            for q,m in RIFF[b%4][::2]: put(pluck(m-5 if (m-5)%12 in(2,7,9,11,0,4,6) else m-3,.5),t0+q*bt+bt*.25,.17,.45)
+            for q,m in RIFF[ri][::2]: put(pluck(m-5 if (m-5)%12 in(2,7,9,11,0,4,6) else m-3,.5),t0+q*bt+bt*.25,.17,.45)
         for q in np.arange(0,4,.25): put(shk(),t0+q*bt+(.014 if int(q*4)%2 else 0),(.24 if q%1==.5 else .13)*(1 if b else .5),.3 if int(q*4)%2 else -.2)
-    if full and not end:
+    if full and not end and b not in(16,17):
         for q in range(4): put(kick(),t0+q*bt,.62)
         for q in(1,3): put(clap(),t0+q*bt,.62,.05)
         for q in(.75,1.5,2.75,3.25): put(rim(),t0+q*bt,.13,.4)
         for q,o in((.5,0),(1.25,0),(1.75,12),(2.5,0),(3,7),(3.5,0)) if b%2==0 else ((.5,0),(1.5,12),(2,0),(2.75,7),(3.25,5),(3.75,0)): put(log_(rt-12+o),t0+q*bt,.44)
-    if b in(1,9,17): 
+    if b in(1,9,17,25): 
         for k in range(8): put(clap(),t0+bar-bt+k*bt/8,.12+.05*k)
     if end: put(kick(),t0,.7); [put(pluck(m,2.2,.5),t0+i*.04,.32,(-.4+.2*i)) for i,m in enumerate([55,62,67,71,74,79])]
 d=int(.29*sr)
