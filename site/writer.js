@@ -1,4 +1,4 @@
-import { INTO } from './bank.js?v=f02d8517';
+import { INTO } from './bank.js?v=4158eb2f';
 // Talks to the story writer. If it can't be reached, the site's own rules write the film instead.
 let used = 0, free = false; // on the free AI each student gets two written questions, so the day's limit reaches more people. The film is always written
 const post = async (b, ms) => { if (b.mode && free && used >= 2) throw Error('the free questions are used'); const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch('api/story', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), signal: c.signal }); if (!r.ok) throw Error('writer ' + r.status); const j = await r.json(); if (b.mode) { used++; if (/^(gemini-|qwen\/|openai\/gpt-oss-20b)/.test(j.model || '')) free = true; } return j; } finally { clearTimeout(t); } };
